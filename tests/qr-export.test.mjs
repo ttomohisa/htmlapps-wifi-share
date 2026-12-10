@@ -4,8 +4,8 @@ import {source,harness} from './helpers/wifi-harness.mjs';
 
 test('PNG filename is a real labeled editable field next to QR actions', () => {
   assert.match(source, /<label\b[^>]*for="outputFilename"[^>]*data-i18n="outputFilenameLabel"/);
-  assert.match(source, /<input\b[^>]*id="outputFilename"[^>]*aria-describedby="outputFilenameHint"/);
-  assert.match(source, /id="outputFilenameHint"[^>]*data-i18n="outputFilenameHint"/);
+  assert.match(source, /<input\b[^>]*id="outputFilename"/);
+  assert.doesNotMatch(source, /outputFilenameHint/, "the filename label stands on its own");
   assert.ok(source.indexOf('id="outputFilename"') > source.indexOf('id="qrDialog"'));
   assert.ok(source.indexOf('id="outputFilename"') < source.indexOf('id="saveQrButton"'));
 });
