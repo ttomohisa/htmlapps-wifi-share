@@ -1,10 +1,15 @@
 # Changelog
 
-## [1.1.4] - Unreleased
+## [1.1.5] - Unreleased
 
 - Shorten the intro and tuck secondary actions under More ways to share. Hide the saved list until it contains an entry.
 - Print eight business-card-size Wi-Fi signs on A4, and clarify that turning off password text does not remove it from a protected network’s QR code.
 - Remove the header version badge. Put version, licenses and build time in App information, and align the desktop footer with Large Print Tiler.
+- Remove the extra hint below the editable PNG filename; filename handling is unchanged.
+- Document both A4 print layouts and refresh the screenshots.
+
+## [1.1.4] - 2026-11-23
+
 - Let users edit and safely normalize PNG filenames for QR image downloads and sharing.
 - Prevent changed Wi-Fi details from leaving stale QR or password data in print layouts; browser printing requires a current prepared layout.
 - Update validation messages on language switches without clearing inputs.

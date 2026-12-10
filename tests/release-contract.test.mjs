@@ -24,9 +24,10 @@ test('root download is byte-identical to the fresh readable build', () => {
 test('main merge publishes a versioned tag and GitHub Release after successful tests', () => {
   const workflow=read('.github/workflows/release.yml');
   const cfg=JSON.parse(read('app.config.json'));
-  assert.equal(cfg.version,'1.1.4');
+  assert.match(cfg.version, /^\d+\.\d+\.\d+$/);
   assert.match(workflow,/push:\s*\n\s*branches:\s*\[main\]/);
   assert.match(workflow,/src\/index\.template\.html/);
+  assert.match(workflow,/paths:[\s\S]*?- "app\.config\.json"/, "version changes trigger release CI");
   assert.match(workflow,/permissions:\s*\n\s*contents:\s*write/);
   assert.match(workflow,/\.\/scripts\/check-repository\.ps1/);
   // First publish must not turn the expected 404 from "gh release view"

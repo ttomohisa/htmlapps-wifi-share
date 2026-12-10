@@ -1,5 +1,13 @@
 # APP_SPEC.md
 
+## v1.1.5 — Compact sharing controls and A4 cards
+
+- Keep Show QR code visible as the primary action. Put other sharing actions in a collapsed, keyboard-accessible disclosure. Show the saved count and list only when there are saved entries; keep explicit Save available.
+- Keep one short introductory sentence. Omit the redundant PNG filename hint without changing the label, default, or export behavior.
+- Remove the header version badge; keep version, build timestamp and bundled licenses in Help → App information, with a desktop-only footer.
+- Offer the original single A4 sign and a 2 × 4 A4 sheet of 91 × 55 mm cards. Default to the single sign with password text off. Protected-network QR codes retain their credentials in both layouts. An edited or cleared network invalidates the prepared print output.
+- On main, build and test before publishing the versioned tag and GitHub Release with readable HTML, self-extract HTML, and ZIP.
+
 ## v1.1.4 — Credential sharing, NFC cancel safety, and compact instructions
 
 - Cancel any pending Web NFC write on explicit dialog dismissal, Escape, or pagehide using AbortSignal; keep writes single-flight and never report cancellation as a failure.

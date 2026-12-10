@@ -1066,7 +1066,7 @@
         <li><strong data-i18n="card2Title">端末の共有機能</strong><span data-i18n="card2Body">対応ブラウザでは共有シートを開き、AirDropやQuick Shareなどへ渡せます。</span></li>
         <li><strong data-i18n="card3Title">コピー</strong><span data-i18n="card3Body">SSIDまたはパスワードを個別にコピーして、設定画面へ貼り付けられます。</span></li>
         <li><strong data-i18n="card4Title">大きく表示</strong><span data-i18n="card4Body">PCやQR非対応端末へ手入力するとき、画面いっぱいに表示します。</span></li>
-        <li><strong data-i18n="card5Title">印刷</strong><span data-i18n="card5Body">A4用のWi-Fi案内を作り、QRコードとSSIDを掲示できます。</span></li>
+        <li><strong data-i18n="card5Title">印刷</strong><span data-i18n="card5Body">A4に大きく1枚、または名刺サイズで8枚印刷できます。</span></li>
         <li><strong data-i18n="card6Title">NFCタグ</strong><span data-i18n="card6Body">対応AndroidブラウザではWi-Fi情報をNFCタグへ書き込めます（Experimental）。</span></li>
       </ul>
       <h3 data-i18n="helpPrivacyTitle">プライバシー</h3>
@@ -1079,7 +1079,7 @@
         <li data-i18n="helpNoteQr">QRコードの中には接続に必要なWi-Fi情報が含まれます。QR画像を渡した相手はその情報を利用できます。</li>
         <li data-i18n="helpNoteSaved">保存済みWi-Fiのパスワードはブラウザの保存領域に保持されます。共有端末では保存しないでください。</li>
         <li data-i18n="helpNoteOpen">Enterprise/EAP Wi-Fiや証明書を使う接続設定には対応していません。</li>
-        <li data-i18n="helpNotePrint">印刷前に「印刷用レイアウト」を開いてください。Wi-Fi情報の変更やクリア後は再度開く必要があります。A4向けで、パスワード印刷は初期状態ではオフです。</li>
+        <li data-i18n="helpNotePrint">名刺サイズは倍率100%で印刷してください。Wi-Fi情報を変更したら「印刷用レイアウト」を開き直します。</li>
         <li data-i18n="helpNoteNfc">NFCタグ書き込みはExperimentalです。対応するWeb NFC環境でのみ利用でき、端末やWi-Fi方式によって接続動作が異なります。</li>
       </ul>
       <p class="dialog-note" data-i18n="helpOffline">QR生成・コピー・画像保存は完全ローカル処理です。Secure Contextが必要な共有やWake Lockは、ブラウザや開き方によって利用できない場合があります。</p>
@@ -2441,8 +2441,8 @@ global.QRCode=localRequire('./index');global.QRErrorCorrectLevel=localRequire('.
     (() => {
       'use strict';
 
-      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Wi-Fi Share","nameJa":"Wi-Fi共有","slug":"wifi-share","version":"1.1.4","description":"Share Wi-Fi details by QR code, system share, copy, print layout, and experimental NFC tag writing without sending them to a server.","descriptionJa":"Wi-Fi情報をサーバーへ送信せず、QRコード等で共有します。印刷用レイアウトとExperimentalのNFCタグ書き込みにも対応します。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-wifi-share"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
-      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-10T15:18:57.6241341Z","app":{"name":"Wi-Fi Share","slug":"wifi-share","version":"1.1.4"},"dependencies":[]};
+      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Wi-Fi Share","nameJa":"Wi-Fi共有","slug":"wifi-share","version":"1.1.5","description":"Share Wi-Fi details by QR code, system share, copy, print layout, and experimental NFC tag writing without sending them to a server.","descriptionJa":"Wi-Fi情報をサーバーへ送信せず、QRコード等で共有します。印刷用レイアウトとExperimentalのNFCタグ書き込みにも対応します。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-wifi-share"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
+      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-10T21:46:16.9367649Z","app":{"name":"Wi-Fi Share","slug":"wifi-share","version":"1.1.5"},"dependencies":[]};
       // Asset payloads are Base64 exactly once. The JSON bundle itself is embedded directly.
       const assetBundle = {"schemaVersion":2,"dependencies":{}};
       const blobUrls = new Set();
@@ -2562,14 +2562,14 @@ global.QRCode=localRequire('./index');global.QRErrorCorrectLevel=localRequire('.
           card2Title: '端末の共有機能', card2Body: '対応ブラウザでは共有シートを開き、AirDropやQuick Shareなどへ渡せます。',
           card3Title: 'コピー', card3Body: 'SSIDまたはパスワードを個別にコピーして、設定画面へ貼り付けられます。',
           card4Title: '大きく表示', card4Body: 'PCやQR非対応端末へ手入力するとき、画面いっぱいに表示します。',
-          card5Title: '印刷', card5Body: 'A4用のWi-Fi案内を作り、QRコードとSSIDを掲示できます。',
+          card5Title: '印刷', card5Body: 'A4に大きく1枚、または名刺サイズで8枚印刷できます。',
           card6Title: 'NFCタグ', card6Body: '対応AndroidブラウザではWi-Fi情報をNFCタグへ書き込めます（Experimental）。',
           buildInfo: 'アプリ情報', appVersion: 'バージョン', appLicense: 'ライセンス', builtAt: '生成日時', licenseTextTitle: 'ライセンス全文', libraryLicenseTitle: '使用ライブラリ・ライセンス',
           helpClearCurrent: '「入力中のWi-Fiをクリア」を選び、確認すると入力とQR・大きく表示・印刷の内容をリセットします。保存済みWi-Fi、言語、変更したPNGファイル名は残ります。コピー・共有・保存・印刷済みの内容は取り消せません。',
           helpBasicsTitle: '基本操作', helpStep1: 'ネットワーク名（SSID）とパスワードを入力します。', helpStep2: '通常は「WPA / WPA2 / WPA3」のまま使います。パスワードなしのWi-Fiではセキュリティを切り替えてください。', helpStep3: '「QRコードを表示」を押し、相手のスマホのカメラで読み取ります。コピーや印刷は「ほかの共有方法」にあります。', helpStep4: 'よく使うWi-Fiは「このWi-Fiを保存」を選ぶと、この端末のブラウザ内から呼び出せます。',
           helpPrivacyTitle: 'プライバシー', helpPrivacyBody: '入力したSSIDとパスワードはブラウザ内だけで処理され、このアプリからサーバーへ送信されません。保存を選んだWi-Fiだけ、この端末のブラウザ内に保存します。', helpNotesTitle: '注意事項',
 
-          helpNoteConnect: 'QRコードを読み取った後のWi-Fi接続操作は、相手のOSやカメラアプリの対応状況に依存します。', helpNoteShare: '「共有する」はWeb Share API対応ブラウザで利用できます。共有先や表示内容はOSにより異なります。', helpNoteQr: 'QRコードにはWi-Fiの接続情報が含まれます。画像を渡した相手はその情報を利用できます。保存や共有の途中でWi-Fi情報を変えた場合は、もう一度QRコードを作ってください。', helpNoteSaved: '保存済みWi-Fiのパスワードはブラウザの保存領域に保持されます。共有端末では保存しないでください。', helpNoteOpen: 'Enterprise/EAP Wi-Fiや証明書を使う接続設定には対応していません。', helpNotePrint: '印刷前に「印刷用レイアウト」を開いてください。Wi-Fi情報の変更やクリア後は再度開く必要があります。A4向けで、パスワード印刷は初期状態ではオフです。', helpNoteNfc: 'NFCタグ書き込みはExperimentalです。対応するWeb NFC環境でのみ利用でき、端末やWi-Fi方式によって接続動作が異なります。', helpOffline: 'QR生成・コピー・画像保存・印刷レイアウト生成は完全ローカル処理です。共有・Wake Lock・NFCタグ書き込みは、ブラウザや開き方によって利用できない場合があります。',
+          helpNoteConnect: 'QRコードを読み取った後のWi-Fi接続操作は、相手のOSやカメラアプリの対応状況に依存します。', helpNoteShare: '「共有する」はWeb Share API対応ブラウザで利用できます。共有先や表示内容はOSにより異なります。', helpNoteQr: 'QRコードにはWi-Fiの接続情報が含まれます。画像を渡した相手はその情報を利用できます。保存や共有の途中でWi-Fi情報を変えた場合は、もう一度QRコードを作ってください。', helpNoteSaved: '保存済みWi-Fiのパスワードはブラウザの保存領域に保持されます。共有端末では保存しないでください。', helpNoteOpen: 'Enterprise/EAP Wi-Fiや証明書を使う接続設定には対応していません。', helpNotePrint: '名刺サイズは倍率100%で印刷してください。Wi-Fi情報を変更したら「印刷用レイアウト」を開き直します。', helpNoteNfc: 'NFCタグ書き込みはExperimentalです。対応するWeb NFC環境でのみ利用でき、端末やWi-Fi方式によって接続動作が異なります。', helpOffline: 'QR生成・コピー・画像保存・印刷レイアウト生成は完全ローカル処理です。共有・Wake Lock・NFCタグ書き込みは、ブラウザや開き方によって利用できない場合があります。',
           outputFilenameLabel: 'PNGファイル名', helpExportName: 'QR画面のPNGファイル名は保存・画像共有の前に変更できます。変更した名前はこのページを閉じるまで保持し、空欄ならSSIDから付けます。',
           qrDialogTitle: 'Wi-Fi QRコード', qrScanHint: '相手のスマホのカメラで読み取ってください。', saveQr: 'QR画像を保存', shareQr: 'QR画像を共有', largeDisplayTitle: 'Wi-Fi情報',
           printDialogTitle: '印刷用レイアウト', printFormatLabel:'印刷形式', printFormatPoster:'A4に1枚', printFormatCards:'名刺サイズ8枚（91 × 55 mm）', printScanHint: 'カメラでQRコードを読み取って接続', printPassword: 'パスワードを文字で印刷', printPasswordHint: 'オフでも、パスワード付きWi-FiのQRコードにはパスワードが含まれます。', printNow: '印刷する',
@@ -2592,14 +2592,14 @@ global.QRCode=localRequire('./index');global.QRErrorCorrectLevel=localRequire('.
           card2Title: 'System share', card2Body: 'On supported browsers, open the system share sheet for AirDrop, Quick Share, and other apps.',
           card3Title: 'Copy', card3Body: 'Copy the SSID or password individually and paste it into the Wi-Fi settings.',
           card4Title: 'Large display', card4Body: 'Show the credentials full-screen for manual entry on a PC or QR-incompatible device.',
-          card5Title: 'Print', card5Body: 'Create an A4 Wi-Fi sign with the QR code and SSID.',
+          card5Title: 'Print', card5Body: 'Print one large A4 sign or eight business cards on one A4 sheet.',
           card6Title: 'NFC tag', card6Body: 'On supported Android browsers, write Wi-Fi details to an NFC tag (Experimental).',
           buildInfo: 'App information', appVersion: 'Version', appLicense: 'License', builtAt: 'Built at', licenseTextTitle: 'Full license text', libraryLicenseTitle: 'Libraries and licenses',
           helpClearCurrent: 'Choose Clear current Wi-Fi and confirm to reset the form, QR, large display, and print layout. Saved Wi-Fi, language, and edited PNG filenames are kept. Previously copied, shared, saved, or printed content cannot be recalled.',
           helpBasicsTitle: 'Basics', helpStep1: 'Enter the network name (SSID) and password.', helpStep2: 'For most networks, keep WPA / WPA2 / WPA3 selected. Switch security for open networks.', helpStep3: 'Tap Show QR code and scan it with the other phone camera. Open “More ways to share” to copy or print.', helpStep4: 'For frequently used networks, choose Save this Wi-Fi to load the details later from this browser.',
           helpPrivacyTitle: 'Privacy', helpPrivacyBody: 'SSID and password are processed only in the browser and are not sent to a server by this app. Only Wi-Fi details you explicitly save are stored in this browser.', helpNotesTitle: 'Notes',
 
-          helpNoteConnect: 'What happens after scanning depends on the recipient OS and camera app support.', helpNoteShare: 'Share uses the Web Share API. Available destinations and presentation vary by OS.', helpNoteQr: 'The QR code contains Wi-Fi connection details. Anyone who receives it can use them. If you edit the Wi-Fi details while exporting or sharing, generate the QR code again.', helpNoteSaved: 'Saved Wi-Fi passwords are kept in browser storage. Do not save them on a shared device.', helpNoteOpen: 'Enterprise/EAP Wi-Fi and certificate provisioning are not supported.', helpNotePrint: 'Open Print layout before printing, and reopen it after changing or clearing Wi-Fi details. The layout is designed for A4. Printing the password is off by default.', helpNoteNfc: 'NFC tag writing is Experimental. It works only in supported Web NFC environments, and connection behavior varies by device and Wi-Fi mode.', helpOffline: 'QR generation, copy, image saving, and print layout generation are fully local. Share, Wake Lock, and NFC tag writing may be unavailable depending on the browser and how the page is opened.',
+          helpNoteConnect: 'What happens after scanning depends on the recipient OS and camera app support.', helpNoteShare: 'Share uses the Web Share API. Available destinations and presentation vary by OS.', helpNoteQr: 'The QR code contains Wi-Fi connection details. Anyone who receives it can use them. If you edit the Wi-Fi details while exporting or sharing, generate the QR code again.', helpNoteSaved: 'Saved Wi-Fi passwords are kept in browser storage. Do not save them on a shared device.', helpNoteOpen: 'Enterprise/EAP Wi-Fi and certificate provisioning are not supported.', helpNotePrint: 'Print business cards at 100% scale. Reopen Print layout after changing Wi-Fi details.', helpNoteNfc: 'NFC tag writing is Experimental. It works only in supported Web NFC environments, and connection behavior varies by device and Wi-Fi mode.', helpOffline: 'QR generation, copy, image saving, and print layout generation are fully local. Share, Wake Lock, and NFC tag writing may be unavailable depending on the browser and how the page is opened.',
           outputFilenameLabel: 'PNG filename', helpExportName: 'Before saving or sharing the QR image, edit its PNG filename in the QR view. Your edited name stays until you close this page; leave it blank to use the SSID.',
           qrDialogTitle: 'Wi-Fi QR code', qrScanHint: 'Scan this with the other phone camera.', saveQr: 'Save QR image', shareQr: 'Share QR image', largeDisplayTitle: 'Wi-Fi details',
           printDialogTitle: 'Print layout', printFormatLabel:'Layout', printFormatPoster:'A4 sign', printFormatCards:'8 business cards (91 × 55 mm)', printScanHint: 'Scan the QR code with the camera to connect', printPassword: 'Print password as text', printPasswordHint: 'For a protected network, the QR code still contains the password when this is off.', printNow: 'Print',

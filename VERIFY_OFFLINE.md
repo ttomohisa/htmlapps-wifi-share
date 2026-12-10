@@ -38,7 +38,7 @@ both languages, including a test-only QR decoder for rendered images. Actual har
    Confirming clears current details without deleting saved profiles.
 4. Test saved-profile individual and Delete all confirmations, including
    cancellation and persisted reload state.
-5. Open Print layout and confirm password text is hidden by default. Choose business cards and confirm eight 91 × 55 mm cards fit on one A4 sheet at 100% scale. Scan a card’s QR after PDF output or printing.
+5. Open More ways to share → Print layout and confirm password text is hidden by default. Choose business cards and confirm eight 91 × 55 mm cards fit on one A4 sheet at 100% scale. Scan a card’s QR after PDF output or printing.
    The QR itself still contains the Wi-Fi credentials.
 6. Opt in to plaintext password printing, then edit the network and
    confirm previous print contents and consent cannot leak into a new job.
