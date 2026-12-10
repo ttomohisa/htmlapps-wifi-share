@@ -9,7 +9,7 @@
 - Add executable regressions for these cases and publish a tagged GitHub Release after the versioned main-branch build succeeds.
 - Show a one-sentence bilingual hero description of creating a Wi-Fi QR code, without a visible heading; retain an off-screen semantic h1. Tighten the space before the form.
 - Show the local-processing badge only above the 520px smartphone breakpoint; do not remove its text or desktop visibility.
-- Move all six sharing-method descriptions from the bottom expandable guide into the scrollable “How to use & notes” dialog, preserving every method in Japanese and English. Keep Build information last.
+- Move all six sharing-method descriptions from the bottom expandable guide into the scrollable “How to use & notes” dialog, preserving every method in Japanese and English. Keep App information last.
 - Remove the redundant automatic-saving sentence from the saved-profiles empty state without changing consent or actual persistence.
 - Make Clear current Wi-Fi visually subdued and require localized confirmation; Cancel, Close, Escape, and backdrop dismissal retain all current data.
 - Show secondary sharing actions as divided rows inside the single workspace border instead of nested bordered tiles; keep every action and accessible tap targets.
@@ -99,8 +99,8 @@ The app is intentionally Wi-Fi-specific. It is not a general-purpose QR generato
 ## 7. UX and accessibility
 
 - Hide only the informational page footer at the existing smartphone breakpoint (520px and below). Functional actions remain unchanged.
-- Build information is the last item inside Help’s scrollable body and remains available at every width. Preserve its native details/summary, unique build-value IDs, and Japanese/English labels. Keyboard activation inside Help is not a backdrop click.
-- Keep the existing “Fully local processing” translation of 完全ローカル処理; unrelated privacy/footer wording is unchanged.
+- The header has no version badge. App information is the last item inside Help’s scrollable body. On every screen size it shows the version, MIT license, UTC build time, and the bundled QR encoder license. Keyboard activation inside Help is not a backdrop click.
+- Keep “Fully local processing” for 完全ローカル処理. The desktop footer lists the version, MIT License, and a GitHub link.
 
 - Mobile-first from 320px upward.
 - QR is the primary CTA; alternative methods are visually secondary.

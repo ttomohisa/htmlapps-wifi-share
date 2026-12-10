@@ -5,7 +5,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
-const buildSelector = 'section:has(> details > summary[data-i18n="buildInfo"])';
+const buildSelector = '.build-details';
+const {version} = require('../app.config.json');
 
 async function main() {
   const results = path.resolve(__dirname, '..', 'test-results', 'mobile-help');
@@ -61,12 +62,16 @@ async function main() {
             }
             assert.equal(await page.locator('main').locator(buildSelector).count(), 0, label);
             assert.equal(await page.locator('footer').isVisible(), width > 520, label);
+            assert.equal(await page.locator('#versionBadge, .version-badge').count(), 0, label);
+            assert.equal(await page.locator('#footerVersion').textContent(), 'v' + version, label);
+            assert.equal(await page.locator('.footer-link').getAttribute('href'), 'https://github.com/ttomohisa/htmlapps-wifi-share', label);
+            assert.match(await page.locator('footer').textContent(), /MIT License/, label);
 
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), label + ': page width');
 
             await page.locator('#helpButton').click();
             const body = page.locator('#helpDialog .dialog-body');
-            assert.ok(await body.evaluate(el => Boolean(el.lastElementChild.querySelector('summary[data-i18n="buildInfo"]'))), label);
+            assert.ok(await body.evaluate(el => Boolean(el.lastElementChild.querySelector('summary [data-i18n="buildInfo"]'))), label);
             assert.equal(await page.locator(buildSelector).count(), 1, label);
             assert.equal(await page.locator(buildSelector).isVisible(), true, label);
             assert.equal(await page.locator('#helpDialog .help-sharing-list > li').count(), 6, label + ': all sharing methods moved into Help');
@@ -74,20 +79,24 @@ async function main() {
               assert.equal(await page.locator(`#helpDialog [data-i18n="card${i}Title"]`).count(), 1, label);
               assert.ok((await page.locator(`#helpDialog [data-i18n="card${i}Body"]`).textContent()).length > 10, label);
             }
-            for (const id of ['buildVersion', 'builtAt', 'dependencyCount']) assert.equal(await page.locator('#' + id).count(), 1, label);
+            for (const id of ['buildVersion', 'builtAt', 'appLicenseText', 'qrLicenseText']) assert.equal(await page.locator('#' + id).count(), 1, label);
 
             {
-              const summary = page.locator(buildSelector).locator('summary');
+              const summary = page.locator(buildSelector + ' > summary');
               await summary.focus();
               await page.keyboard.press('Enter');
-              assert.equal(await page.locator(buildSelector).locator('details').getAttribute('open'), '', label);
-              assert.notEqual(await page.locator('#buildVersion').innerText(), '—', label);
-              assert.notEqual(await page.locator('#builtAt').innerText(), '—', label);
+              assert.equal(await page.locator(buildSelector).getAttribute('open'), '', label);
+              assert.equal(await summary.innerText(), language === 'en' ? 'App information' : 'アプリ情報', label);
+              assert.equal(await page.locator('#buildVersion').innerText(), version, label);
+              assert.match(await page.locator('#builtAt').innerText(), /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC$/, label);
             }
             await body.evaluate(el => { el.scrollTop = el.scrollHeight; });
-            const finalItem = page.locator('#dependencyCount');
+            const finalItem = page.locator('#qrLicenseDetails > summary');
             const finalBox = await finalItem.boundingBox(), bodyBox = await body.boundingBox();
             assert.ok(finalBox && bodyBox && finalBox.y >= bodyBox.y - 1 && finalBox.y + finalBox.height <= bodyBox.y + bodyBox.height + 1, label + ': final Help item reachable');
+            await finalItem.click();
+            assert.match(await page.locator('#qrLicenseText').innerText(), /Copyright \(c\) 2009 Kazuhiko Arase/, label);
+            await finalItem.click();
             assert.ok(await body.evaluate(el => el.scrollWidth <= el.clientWidth + 1), label + ': Help width');
             const headerBox = await page.locator('#helpDialog .dialog-header').boundingBox();
             assert.ok(headerBox && headerBox.y >= 0 && headerBox.y + headerBox.height <= height, label + ': header visible');

@@ -47,7 +47,7 @@ both languages, including a test-only QR decoder for rendered images. Actual har
 
 - Test 320px, 360px, 520px and desktop widths, Japanese and English,
   including overflow, focus, 44px taps, dialog scrolling and the final
-  Help/Build information item.
+  **How to use & notes → App information**, including the app and QR encoder licenses.
 - Test Web Share available/unavailable and native share destinations.
   Sending data through the OS share sheet is an explicit user action.
 - Test the NFC workflow only on a supported Android browser over HTTPS

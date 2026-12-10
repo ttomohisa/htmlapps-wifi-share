@@ -2,6 +2,7 @@
 
 ## [1.1.4] - Unreleased
 
+- Remove the header version badge. Put version, licenses and build time in App information, and align the desktop footer with Large Print Tiler.
 - Let users edit and safely normalize PNG filenames for QR image downloads and sharing.
 - Prevent changed Wi-Fi details from leaving stale QR or password data in print layouts; browser printing requires a current prepared layout.
 - Update validation messages on language switches without clearing inputs.
