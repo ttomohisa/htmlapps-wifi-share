@@ -88,6 +88,30 @@ async function inspect(browser, name, language, width) {
     assert.equal(await page.locator('#printDialog').evaluate(d => d.open), true, label + ': print dialog');
     assert.equal(await page.locator('#printPasswordCheckbox').isChecked(), false, label + ': no password-text consent');
     assert.equal(await page.locator('#printSheetPasswordRow').evaluate(el => el.hidden), true, label + ': no password text');
+    assert.match(await page.locator('[data-i18n="printPasswordHint"]').innerText(), language === 'ja' ? /QRコードにはパスワード/ : /QR code still contains the password/);
+    if (name === 'dist/index.html') {
+      await page.locator('#printFormat').selectOption('cards');
+      const preview = page.locator('#printPreviewCards .print-business-card');
+      assert.equal(await preview.count(), 8, label + ': eight cards in preview');
+      assert.equal(await page.locator('#printSheetCards .print-business-password').count(), 0, label + ': no password text in cards');
+      const card = page.locator('#printSheetCards canvas').first();
+      const rgba = await card.evaluate(canvas => {
+        const {width,height}=canvas;
+        return {width,height,data:Array.from(canvas.getContext('2d').getImageData(0,0,width,height).data)};
+      });
+      assert.equal(jsQR(Uint8ClampedArray.from(rgba.data),rgba.width,rgba.height)?.data, decoded.data, label + ': card retains the current QR payload');
+      if (width >= 1000) {
+        const pdf = await page.pdf({preferCSSPageSize:true,printBackground:true});
+        assert.equal([...pdf.toString('latin1').matchAll(/\/Type\s*\/Page\b/g)].length, 1, label + ': cards fit one A4 PDF page');
+      }
+      await page.locator('#printPasswordCheckbox').check();
+      assert.equal(await page.locator('#printSheetCards .print-business-password').count(), 8);
+      await page.locator('#printPasswordCheckbox').uncheck();
+      await page.locator('#printFormat').selectOption('poster');
+      assert.ok(await page.locator('#printPreviewPoster').isVisible());
+      assert.equal(await page.locator('#printSheetCards .print-business-card').count(), 0);
+    }
+
     await page.locator('#cancelPrint').click();
     await page.locator('#clearCurrentButton').click();
     assert.equal(await page.locator('#appConfirmDialog').evaluate(d => d.open), true, label + ': clear confirmation');

@@ -144,3 +144,23 @@ for(const language of ['ja','en']) test(`${language}: loading saved Wi-Fi masks 
   assert.equal(h.node('#passwordToggle').getAttribute('aria-label'),language==='ja'?'パスワードを表示':'Show password');
   assert.equal(h.storageWrites.length,0);
 });
+
+test('A4 cards use the current QR, omit password text until chosen, and clear on any credential change', () => {
+  const h=harness('ja');h.network(first.ssid,first.password);
+  h.node('#printLayoutButton').click();
+  const layout=h.node('#printFormat'), print=h.node('#printSheet'), cards=h.node('#printSheetCards'), preview=h.node('#printPreviewCards');
+  assert.equal(layout.value,'poster');assert.equal(print.dataset.format,'poster');
+  layout.value='cards';layout.emit('change');
+  assert.equal(print.dataset.format,'cards');assert.equal(cards.children.length,8);assert.equal(preview.children.length,8);
+  for (const card of cards.children) {
+    assert.ok(card.children[0].draws.length>0,'QR stays encoded without a printed password');
+    assert.equal(card.children[1].children[1].textContent,first.ssid);
+    assert.equal(card.children[1].children.length,2,'no plain-text password');
+  }
+  h.node('#printPasswordCheckbox').checked=true;h.node('#printPasswordCheckbox').emit('change');
+  assert.ok(cards.children.every(card=>card.children[1].children[2].textContent.endsWith(first.password)));
+  h.node('#ssidInput').value='Edited without input event';h.emitWindow('beforeprint');
+  assertUnprepared(h);assert.equal(cards.children.length,0);assert.equal(preview.children.length,0);
+  h.node('#printLayoutButton').click();
+  assert.equal(layout.value,'poster');assert.equal(print.dataset.format,'poster');
+});
