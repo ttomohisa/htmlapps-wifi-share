@@ -27,7 +27,8 @@ for (const file of ["src/index.template.html", "wifi-share.html"]) {
     assert.ok(html.includes('<h1 class="sr-only" id="heroTitle"'), 'Retain accessible document heading');
     assert.ok(!html.includes('<h2 id="heroTitle"'), 'Remove the visible hero headline');
     assert.ok(html.includes('.local-badge { display: none; }'), 'Hide the badge at the smartphone breakpoint');
-    assert.ok(html.includes('savedEmpty: \'よく使うWi-Fiをこの端末に保存できます。\''), 'Keep concise saved-network guidance');
+    assert.match(help, /data-i18n="helpStep4"[^>]*>[^<]*このWi-Fiを保存/, 'Keep saved-network guidance in Help');
+    assert.doesNotMatch(main, /id="savedEmpty"/, 'Do not repeat saved-network guidance in an empty card');
     assert.ok(!html.includes('自動では保存されません。'), 'Avoid the redundant saved-network sentence');
   });
 }
@@ -49,7 +50,7 @@ for (const file of ["src/index.template.html", "wifi-share.html"]) {
     assert.ok(!saved.includes("opacity="), "no decorative frame");
     assert.ok(save.includes("M6 3.5h12"), "bookmark shape");
     assert.ok(save.includes("M12 7v6M9 10h6"), "add sign");
-    assert.ok(html.includes("lead: 'Wi-Fiの名前とパスワードから、接続用のQRコードを作れます。'"));
-    assert.ok(html.includes("lead: 'Create a Wi-Fi QR code from the network name and password.'"));
+    assert.ok(html.includes("lead: 'Wi-Fi接続用のQRコードを作れます。'"));
+    assert.ok(html.includes("lead: 'Make a QR code for your Wi-Fi.'"));
   });
 }

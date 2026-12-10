@@ -25,7 +25,7 @@ GitHub Pages delivers the initial HTML. After it loads, Wi-Fi QR generation, PNG
 - **Use the phone's share sheet when available** — Send the Wi-Fi details or a generated QR PNG through the browser's Web Share API.
 - **Copy only what you need** — Copy the SSID and password separately for manual setup; an empty SSID is not reported as a successful copy.
 - **Show details at a distance** — Display the SSID and password in a large, phone-friendly view when QR scanning is not practical.
-- **Print layout** — Create an A4 Wi-Fi sign centered on the QR code and SSID, with password printing off by default. Prepare it again after changing or clearing network details.
+- **Print layout** — Print one A4 Wi-Fi sign or eight 91 × 55 mm cards on A4. Password text is off by default; a protected network’s QR still contains the password. Prepare it again after changing or clearing network details.
 - **Clear current Wi-Fi** — Reset the current form and generated views while keeping saved networks, language, and edited PNG filenames.
 - **NFC tag writing (Experimental)** — On supported Android Web NFC browsers, write Wi-Fi connection details to an NDEF-compatible NFC tag.
 - **Keep frequently used networks on this device** — Save a Wi-Fi profile only when you explicitly choose to; saved passwords are not shown in the profile list.
@@ -49,14 +49,14 @@ The generated app does not need a local web server for the core QR, copy fallbac
 
 ## Usage
 
-Use **EN / JA** in the header to switch languages. Language, Help, and Close tooltips and accessible labels follow the selected language. The **How to use & notes** dialog explains all six sharing methods.
+Use **EN / JA** in the header to switch languages. Language, Help, and Close tooltips and accessible labels follow the selected language. The **How to use & notes** dialog explains all six sharing methods. Open **App information** at the end of the dialog for the version, build time, and licenses.
 
 1. Enter the network name (SSID).
 2. Enter the password and choose `WPA / WPA2 / WPA3`, `WEP`, or `No password`.
 3. Enable the hidden-network option only when the SSID is hidden.
 4. Choose **Show QR code** and scan it with the other device.
-5. If QR scanning is not practical, use system share, copy the SSID/password separately, or open the large-display view.
-6. To post the network details, open **Print layout** and print the A4 Wi-Fi sign. Password printing is off by default.
+5. Open **More ways to share** to copy, share, or print.
+6. To post the network details, open **Print layout** and choose the A4 sign or business cards. Use 100% scale for 91 × 55 mm cards.
 7. On supported Android browsers, use **Write NFC tag** to write the network to an NDEF-compatible tag (Experimental).
 8. For a network you use repeatedly, choose **Save this Wi-Fi** and optionally give it a display name.
 
@@ -129,7 +129,7 @@ SSID, password, and generated QR data stay in the browser unless you explicitly 
 - **Copy** places the selected SSID or password on the clipboard.
 - **Save this Wi-Fi** stores that profile in this browser's local storage on the current device.
 - **PNG save** writes the generated QR image to a file you choose.
-- **Print** sends the A4 Wi-Fi sign to the browser print dialog.
+- **Print** sends the chosen A4 layout to the browser print dialog.
 - **NFC tag writing (Experimental)** writes Wi-Fi connection details to an NDEF tag only after explicit user action in a supported environment.
 
 If you do not save a profile, the app does not persist the entered Wi-Fi credentials automatically.

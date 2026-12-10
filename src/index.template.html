@@ -86,19 +86,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .version-badge {
-      display: inline-flex;
-      align-items: center;
-      margin-left: 7px;
-      padding: 1px 6px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--muted);
-      background: var(--surface-muted);
-      font-size: 11px;
-      font-weight: 650;
-      vertical-align: 2px;
-    }
     .brand-meta {
       margin: 2px 0 0;
       color: var(--muted);
@@ -205,7 +192,6 @@
     .workspace-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-bottom: 15px; }
     .workspace h2, .section-title { margin: 0; letter-spacing: -.02em; }
     .workspace h2 { font-size: 19px; }
-    .workspace-head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
     .stats { display: flex; flex-wrap: wrap; gap: 7px; }
     .stat { min-width: 70px; padding: 7px 10px; border-radius: 10px; background: var(--surface-muted); text-align: center; }
     .stat-value { display: block; font-size: 15px; font-weight: 780; line-height: 1.2; }
@@ -255,11 +241,30 @@
     .section-head p { margin: 0; color: var(--muted); font-size: 13px; }
     details { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; box-shadow: var(--shadow-sm); }
     summary { cursor: pointer; padding: 14px 16px; font-weight: 720; }
-    .build-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 16px 16px; }
-    .build-item { padding: 11px; border-radius: 10px; background: var(--surface-muted); }
-    .build-item span { display: block; color: var(--muted); font-size: 10px; }
-    .build-item strong { display: block; overflow-wrap: anywhere; font-size: 12px; }
-    footer { width: min(1180px, 100%); margin: 0 auto; padding: 0 clamp(14px, 2.8vw, 30px) 34px; color: var(--muted); font-size: 12px; }
+    .build-details { border:0;border-radius:0;background:transparent;box-shadow:none; margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line); }
+    .build-details>summary { display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 2px;cursor:pointer;list-style:none;font-size:14px;font-weight:650;color:var(--text); }
+    .build-details>summary::-webkit-details-marker { display:none; }
+    .build-details>summary:hover { color:var(--accent); }
+    .about-icon { width:19px;height:19px;flex:0 0 auto;color:var(--accent); }
+    .about-chevron { width:16px;height:16px;flex:0 0 auto;margin-left:auto;color:var(--muted); }
+    .build-details[open] .about-chevron { transform:rotate(180deg); }
+    .about-list { margin:0;padding:0 2px 10px; }
+    .about-row { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:baseline;gap:8px 14px;padding:11px 0; }
+    .about-row+.about-row { border-top:1px solid var(--line); }
+    .about-row dt { color:var(--muted);font-size:12px; }
+    .about-row dd { margin:0;min-width:0;overflow-wrap:anywhere;text-align:right;font-size:13px;font-weight:550; }
+    .about-row dd#buildVersion { font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums; }
+    .about-row dd#builtAt { font-size:12px;font-variant-numeric:tabular-nums; }
+    .license-details { border:0;border-radius:0;background:transparent;box-shadow:none; border-top:1px solid var(--line); }
+    .license-details>summary { min-height:44px;padding:12px 2px;color:var(--accent);cursor:pointer;font-size:12px;font-weight:600; }
+    .license-text, .dialog-body .license-text { margin:0 0 14px;padding:0 2px;color:var(--muted);font-family:inherit;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere; }
+    footer { width:min(1180px,100%);margin:0 auto;padding:0 clamp(14px,2.8vw,30px) 32px;color:var(--muted);font-size:12px; }
+    .footer-inner { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;border-top:1px solid var(--line);padding-top:12px; }
+    .footer-meta { display:flex;align-items:center;gap:8px; }
+    .footer-link { display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none; }
+    .footer-link:hover { text-decoration:underline; }
+    .footer-link:focus-visible { outline:3px solid var(--focus);outline-offset:3px; }
+    .footer-link svg { width:15px;height:15px; }
     /* Reusable toast / Undo component. Canonical source: components/toast.html */
     .app-toast {
       position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 60;
@@ -417,7 +422,6 @@
       .page-intro { align-items: stretch; flex-direction: column; gap: 10px; }
       .local-badge { align-self: flex-start; }
       .workspace-head, .section-head { align-items: stretch; flex-direction: column; }
-      .build-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
       footer { display: none; }
@@ -490,6 +494,7 @@
     .button svg { width: 17px; height: 17px; flex: 0 0 auto; }
     .button.with-icon { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
     .validation-message { min-height: 20px; margin: -5px 0 0; color: var(--danger); font-size: 12px; }
+    .validation-message:empty { position: absolute; width: 1px; height: 1px; min-height: 0; overflow: hidden; clip-path: inset(50%); }
     .text-input[aria-invalid="true"], .select-input[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 12%, transparent); }
     .qr-panel { min-height: 100%; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-muted); }
     .qr-panel h3 { margin: 0 0 4px; font-size: 14px; }
@@ -502,9 +507,16 @@
     .qr-canvas-wrap canvas { display: block; width: min(100%, 280px); height: auto; image-rendering: pixelated; }
     .qr-ssid { max-width: 100%; margin-top: 10px; font-weight: 760; text-align: center; overflow-wrap: anywhere; }
     /* The workspace is the single outer card; secondary actions are divided rows. */
-    .alt-share { margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
-    .alt-share h3 { margin: 0; font-size: 14px; font-weight: 730; }
-    .alt-share > p { margin: 3px 0 10px; color: var(--muted); font-size: 11px; }
+    .alt-share { border-block: 1px solid var(--line); }
+    .alt-share > summary {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      min-height: 46px; padding: 0 6px; cursor: pointer; font-size: 13px; font-weight: 700; list-style: none;
+    }
+    .alt-share > summary::-webkit-details-marker { display: none; }
+    .alt-share > summary:hover { background: var(--surface-muted); }
+    .alt-share > summary svg { width: 16px; height: 16px; color: var(--muted); flex: none; }
+    .alt-share[open] > summary { border-bottom: 1px solid var(--line); }
+    .alt-share[open] > summary svg { transform: rotate(180deg); }
     .action-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
     .action-grid-main { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .action-grid-main.single-action { grid-template-columns: 1fr; }
@@ -514,7 +526,7 @@
     .copy-action { min-height: 44px; padding-inline: 8px; font-size: 11px; }
     @media (max-width: 340px) { .copy-action-grid { grid-template-columns: 1fr; } }
     .button[disabled] { cursor: not-allowed; opacity: .5; transform: none; }
-    .saved-section { margin-top: 17px; padding-top: 17px; border-top: 1px solid var(--line); }
+    .saved-section { margin-top: 2px; }
     .saved-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .saved-title-wrap { display: flex; align-items: center; gap: 7px; min-width: 0; }
     .saved-title-wrap svg { width: 17px; height: 17px; color: var(--accent); flex: 0 0 auto; }
@@ -523,9 +535,8 @@
     .saved-tools { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
     .saved-clear { min-height: 44px; padding: 5px 8px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 10px; font-weight: 700; }
     .saved-clear:hover { background: var(--surface-hover); color: var(--danger); }
-    .saved-empty { margin: 9px 0 0; padding: 12px; border: 1px dashed var(--line-strong); border-radius: 11px; color: var(--muted); font-size: 11px; line-height: 1.55; }
     .saved-list { display: grid; gap: 8px; margin-top: 10px; }
-    .saved-list[hidden], .saved-empty[hidden] { display: none !important; }
+    .saved-list[hidden], .saved-head[hidden] { display: none !important; }
     .saved-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 11px 10px 11px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-muted); }
     .saved-card-main { min-width: 0; }
     .saved-card-name { margin: 0; font-size: 12px; font-weight: 780; overflow-wrap: anywhere; }
@@ -536,7 +547,8 @@
     .saved-load { min-height: 44px; padding-inline: 10px; font-size: 10px; }
     .saved-delete { width: 44px; height: 44px; color: var(--muted); }
     .saved-delete:hover { color: var(--danger); }
-    .save-profile-button { width: 100%; min-height: 44px; margin-top: 8px; font-size: 11px; }
+    .save-profile-button { width: 100%; min-height: 44px; font-size: 11px; }
+    .saved-head:not([hidden]) + .save-profile-button { margin-top: 8px; }
     .save-profile-button svg { color: var(--accent); }
     .save-dialog { width: min(440px, calc(100% - 24px)); }
     .save-dialog .dialog-body { padding: 16px; }
@@ -544,7 +556,7 @@
     .save-dialog-note svg { width: 17px; height: 17px; flex: 0 0 auto; margin-top: 1px; }
     .save-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
     @media (max-width: 420px) { .saved-card { grid-template-columns: 1fr; } .saved-actions { justify-content: stretch; } .saved-load { flex: 1 1 auto; } }
-    .privacy-note { display: flex; align-items: flex-start; gap: 9px; margin-top: 14px; padding: 11px 12px; border-radius: 11px; background: var(--accent-soft); color: var(--accent); font-size: 11px; }
+    .privacy-note { display: flex; align-items: flex-start; gap: 9px; margin: 0; color: var(--muted); font-size: 11px; }
     .privacy-note svg { width: 17px; height: 17px; flex: 0 0 auto; margin-top: 1px; }
     .fullscreen-dialog { width: min(620px, calc(100% - 20px)); max-height: calc(100dvh - 20px); }
     .fullscreen-dialog[open] { display: flex; flex-direction: column; }
@@ -557,7 +569,6 @@
     .qr-export-field { display: grid; gap: 6px; margin-top: 18px; text-align: left; }
     .qr-export-field label { font-size: 12px; font-weight: 750; }
     .qr-export-field .text-input { min-width: 0; width: 100%; }
-    .qr-export-hint { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
     .dialog-action-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .large-display-body { display: grid; place-items: center; flex: 1 1 auto; min-height: 0; padding: 24px; overflow: auto; }
     .large-display-card { width: min(100%, 760px); text-align: center; }
@@ -592,6 +603,7 @@
     .alt-share .button.with-icon:hover { border-bottom-color: var(--line-strong); background: var(--surface-muted); }
     .alt-share .button.with-icon:active { transform: none; }
     .alt-share .experimental-button { padding-right: 92px; }
+    .alt-share .utility-action-grid .button { border-bottom: 0; }
     .print-dialog { width: min(720px, calc(100% - 24px)); max-height: calc(100dvh - 24px); }
     .print-dialog-body { display: grid; gap: 14px; }
     .print-preview { display: grid; place-items: center; max-height: 58dvh; overflow: auto; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-alt, #f6f7f6); }
@@ -604,6 +616,18 @@
     .print-password-row span { display: block; color: #64736e; font-size: 9px; font-weight: 700; }
     .print-password-row strong { display: block; margin-top: 3px; font-size: 17px; overflow-wrap: anywhere; }
     .print-password-option { margin: 0; }
+    .print-preview-sheet[hidden], .print-card-preview[hidden] { display: none; }
+    .print-card-preview { width: min(100%, 390px); aspect-ratio: 210 / 297; display: grid; place-items: center; padding: 5%; background: #fff; box-shadow: 0 8px 30px rgba(0,0,0,.09); }
+    .print-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; width: 100%; }
+    .print-business-card { display: grid; grid-template-columns: 40% minmax(0, 1fr); gap: 4%; align-items: center; width: 100%; aspect-ratio: 91 / 55; padding: 5%; border: 1px dashed #a6afa9; color: #18221f; background: #fff; box-sizing: border-box; }
+    .print-business-card canvas { width: 100%; height: auto; min-width: 0; image-rendering: pixelated; }
+    .print-business-copy { min-width: 0; overflow-wrap: anywhere; font-size: 8px; line-height: 1.25; }
+    .print-business-copy > * { display: block; margin: 0; }
+    .print-business-copy > span:first-child { color: #16624F; font-weight: 800; }
+    .print-business-copy > strong { margin-block: 2px; }
+    .print-card-preview .print-business-copy { overflow: hidden; max-height: 100%; }
+    .print-card-preview .print-business-password { font-size: 7px; }
+    .print-sheet > .print-card-grid { display: none !important; }
     .nfc-dialog h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
     .nfc-lead { margin: 0; color: var(--text); font-size: 13px; line-height: 1.7; }
     .nfc-summary { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-subtle, #f8faf9); }
@@ -621,6 +645,14 @@
       .print-sheet { display: flex !important; width: 100%; min-height: 273mm; align-items: center; justify-content: center; color: #111; background: #fff; }
       .print-sheet .print-sheet-card { display: none !important; }
       .print-sheet[data-ready="true"] .print-sheet-card { display: flex !important; }
+      .print-sheet[data-ready="true"][data-format="cards"] .print-sheet-card { display: none !important; }
+      .print-sheet[data-ready="true"][data-format="cards"] > .print-card-grid { display: grid !important; }
+      .print-sheet .print-card-grid { width: 185mm; grid-template-columns: repeat(2, 91mm); column-gap: 3mm; row-gap: 5mm; }
+      .print-sheet .print-business-card { width: 91mm; height: 55mm; aspect-ratio: auto; grid-template-columns: 35mm minmax(0, 1fr); gap: 3mm; padding: 3mm; border: .25mm dashed #68736d; break-inside: avoid; }
+      .print-sheet .print-business-card canvas { width: 35mm; height: 35mm; }
+      .print-sheet .print-business-copy { font-size: 9pt; }
+      .print-sheet .print-business-password { font-size: 8pt; }
+      .print-sheet .print-business-card[data-dense] .print-business-password { font-size: 6pt; }
       .print-sheet[data-ready="true"] .print-unprepared { display: none !important; }
       .print-unprepared { font: 600 14pt/1.6 system-ui, sans-serif; text-align: center; }
       .print-sheet-card { width: 170mm; min-height: 235mm; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6mm; padding: 12mm; border: 1.2mm solid #16624F; border-radius: 5mm; text-align: center; box-sizing: border-box; }
@@ -703,7 +735,7 @@
           <img id="appBrandIcon" src="__APP_ICON_DATA_URI__" alt="">
         </div>
         <div class="brand-copy">
-          <p class="brand-name"><span id="brandName">Wi-Fi共有</span><span class="version-badge" id="versionBadge">v1.1.4</span></p>
+          <p class="brand-name"><span id="brandName">Wi-Fi共有</span></p>
           <p class="brand-meta" data-i18n="brandMeta">Wi-Fi情報をQRコード等で共有</p>
         </div>
       </div>
@@ -720,7 +752,7 @@
     <section class="page-intro" aria-labelledby="heroTitle">
       <div>
         <h1 class="sr-only" id="heroTitle" data-i18n="introTitle">Wi-Fiを共有</h1>
-        <p data-i18n="lead">Wi-Fiの名前とパスワードから、接続用のQRコードを作れます。</p>
+        <p data-i18n="lead">Wi-Fi接続用のQRコードを作れます。</p>
       </div>
       <div class="local-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6z"/><path d="m9 12 2 2 4-5"/></svg>
@@ -733,7 +765,6 @@
       <div class="workspace-head">
         <div>
           <h2 id="workspaceTitle" data-i18n="workspaceTitle">Wi-Fi情報</h2>
-          <p data-i18n="workspaceBody">SSIDとパスワードをセットで共有できます。</p>
         </div>
       </div>
       <div class="wifi-layout">
@@ -776,9 +807,11 @@
 
           <button class="button clear-current-button" id="clearCurrentButton" type="button" data-i18n="clearCurrent">入力中のWi-Fiをクリア</button>
 
-          <div class="alt-share">
-            <h3 data-i18n="otherWays">Wi-Fi情報をほかの方法で共有</h3>
-            <p data-i18n="otherWaysBody">QRコードが使えないときは、共有・個別コピー・大きく表示を利用できます。</p>
+          <details class="alt-share" id="shareOptions">
+            <summary>
+              <span data-i18n="otherWays">ほかの共有方法</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
             <div class="action-grid action-grid-main" id="mainShareActions">
               <button class="button with-icon" id="shareButton" type="button">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg><span data-i18n="share">Wi-Fi情報を共有</span>
@@ -808,10 +841,10 @@
             </div>
             <div class="support-status" id="nfcSupportStatus"></div>
             <div class="support-status" id="shareSupportStatus"></div>
-          </div>
+          </details>
 
           <div class="saved-section" aria-labelledby="savedWifiTitle">
-            <div class="saved-head">
+            <div class="saved-head" id="savedHead" hidden>
               <div class="saved-title-wrap">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5a14 14 0 0 1 19 0"/><path d="M5.5 12a9 9 0 0 1 13 0"/><path d="M8.75 15.5a4.5 4.5 0 0 1 6.5 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg>
                 <h3 id="savedWifiTitle" data-i18n="savedTitle">保存済みWi-Fi</h3>
@@ -825,13 +858,12 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1Z"/><path d="M12 7v6M9 10h6"/></svg>
               <span data-i18n="saveProfile">このWi-Fiを保存</span>
             </button>
-            <div class="saved-empty" id="savedEmpty" data-i18n="savedEmpty">よく使うWi-Fiをこの端末に保存できます。</div>
             <div class="saved-list" id="savedList" hidden></div>
           </div>
 
           <div class="privacy-note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6z"/><path d="m9 12 2 2 4-5"/></svg>
-            <span data-i18n="privacyShort">SSIDとパスワードはサーバーへ送信されません。保存を選んだ場合のみ、この端末のブラウザ内に保存します。</span>
+            <span data-i18n="privacyShort">SSIDとパスワードはサーバーに送りません。</span>
           </div>
         </form>
 
@@ -855,7 +887,7 @@
 
   </main>
 
-  <footer><span id="footerName">Wi-Fi共有</span> · MIT License · <span data-i18n="footer">Wi-Fi情報をブラウザで共有</span></footer>
+  <footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">v1.1.4</span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-wifi-share" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
   <div class="app-toast" id="appToast" role="status" aria-live="polite" aria-atomic="true" data-tone="default">
     <span class="app-toast-message" id="appToastMessage"></span>
     <button class="app-toast-action" id="appToastAction" type="button" hidden></button>
@@ -912,8 +944,7 @@
         <p class="dialog-caption" data-i18n="qrScanHint">相手のスマホのカメラで読み取ってください。</p>
         <div class="qr-export-field">
           <label for="outputFilename" data-i18n="outputFilenameLabel">PNGファイル名</label>
-          <input class="text-input" id="outputFilename" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="outputFilenameHint">
-          <p class="qr-export-hint" id="outputFilenameHint" data-i18n="outputFilenameHint">保存・画像共有に使う名前です。.pngは自動で付きます。空欄ならSSIDから付けます。</p>
+          <input class="text-input" id="outputFilename" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
         </div>
         <div class="dialog-action-row">
           <button class="button with-icon" id="saveQrButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span data-i18n="saveQr">QR画像を保存</span></button>
@@ -945,18 +976,28 @@
       <button class="dialog-close" id="closePrintDialog" type="button" data-i18n-title="close" data-i18n-aria-label="close" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button>
     </div>
     <div class="dialog-body print-dialog-body">
+      <label class="field" for="printFormat">
+        <span class="field-label" data-i18n="printFormatLabel">印刷形式</span>
+        <select class="select-input" id="printFormat">
+          <option value="poster" data-i18n="printFormatPoster">A4に1枚</option>
+          <option value="cards" data-i18n="printFormatCards">名刺サイズ8枚（91 × 55 mm）</option>
+        </select>
+      </label>
       <div class="print-preview" aria-hidden="true">
-        <div class="print-preview-sheet">
+        <div class="print-preview-sheet" id="printPreviewPoster">
           <p class="print-kicker">Wi-Fi</p>
           <h3 id="printPreviewSsid"></h3>
           <canvas id="printPreviewQr" width="720" height="720"></canvas>
           <p class="print-scan-hint" data-i18n="printScanHint">カメラでQRコードを読み取って接続</p>
           <div class="print-password-row" id="printPreviewPasswordRow" hidden><span data-i18n="passwordLabel">パスワード</span><strong id="printPreviewPassword"></strong></div>
         </div>
+        <div class="print-card-preview" id="printPreviewCardPage" hidden>
+          <div class="print-card-grid" id="printPreviewCards"></div>
+        </div>
       </div>
       <label class="check-row print-password-option" for="printPasswordCheckbox">
         <input id="printPasswordCheckbox" type="checkbox">
-        <span class="check-copy"><strong data-i18n="printPassword">パスワードも印刷する</strong><span data-i18n="printPasswordHint">初期状態ではQRコードとSSIDだけを印刷します。</span></span>
+        <span class="check-copy"><strong data-i18n="printPassword">パスワードを文字で印刷</strong><span data-i18n="printPasswordHint">オフでも、パスワード付きWi-FiのQRコードにはパスワードが含まれます。</span></span>
       </label>
       <div class="save-dialog-actions">
         <button class="button" id="cancelPrint" type="button" data-i18n="cancel">キャンセル</button>
@@ -989,7 +1030,7 @@
     </div>
   </dialog>
 
-  <section class="print-sheet" id="printSheet" data-ready="false" aria-hidden="true">
+  <section class="print-sheet" id="printSheet" data-ready="false" data-format="poster" aria-hidden="true">
     <p class="print-unprepared" id="printUnpreparedMessage" data-i18n="printUnprepared">印刷する前に「印刷用レイアウト」を開いてください。</p>
     <div class="print-sheet-card">
       <p class="print-sheet-kicker">Wi-Fi</p>
@@ -998,6 +1039,7 @@
       <p class="print-sheet-hint" data-i18n="printScanHint">カメラでQRコードを読み取って接続</p>
       <div class="print-sheet-password" id="printSheetPasswordRow" hidden><span data-i18n="passwordLabel">パスワード</span><strong id="printSheetPassword"></strong></div>
     </div>
+    <div class="print-card-grid" id="printSheetCards"></div>
   </section>
 
   <dialog id="helpDialog" aria-labelledby="helpTitle">
@@ -1013,7 +1055,7 @@
       <ol>
         <li data-i18n="helpStep1">ネットワーク名（SSID）とパスワードを入力します。</li>
         <li data-i18n="helpStep2">通常は「WPA / WPA2 / WPA3」のまま使います。パスワードなしのWi-Fiではセキュリティを切り替えてください。</li>
-        <li data-i18n="helpStep3">「QRコードを表示」を押し、相手のスマホのカメラで読み取ります。共有・コピー・大きく表示・印刷も利用できます。</li>
+        <li data-i18n="helpStep3">「QRコードを表示」を押し、相手のスマホのカメラで読み取ります。コピーや印刷は「ほかの共有方法」にあります。</li>
         <li data-i18n="helpExportName">QR画面のPNGファイル名は保存・画像共有の前に変更できます。変更した名前はこのページを閉じるまで保持し、空欄ならSSIDから付けます。</li>
         <li data-i18n="helpClearCurrent">「入力中のWi-Fiをクリア」で入力とQR・大きく表示・印刷の内容をリセットできます。保存済みWi-Fi、言語、変更したPNGファイル名は残ります。コピー・共有・保存・印刷済みの内容は取り消せません。</li>
         <li data-i18n="helpStep4">よく使うWi-Fiは「このWi-Fiを保存」を選ぶと、この端末のブラウザ内から呼び出せます。</li>
@@ -1024,7 +1066,7 @@
         <li><strong data-i18n="card2Title">端末の共有機能</strong><span data-i18n="card2Body">対応ブラウザでは共有シートを開き、AirDropやQuick Shareなどへ渡せます。</span></li>
         <li><strong data-i18n="card3Title">コピー</strong><span data-i18n="card3Body">SSIDまたはパスワードを個別にコピーして、設定画面へ貼り付けられます。</span></li>
         <li><strong data-i18n="card4Title">大きく表示</strong><span data-i18n="card4Body">PCやQR非対応端末へ手入力するとき、画面いっぱいに表示します。</span></li>
-        <li><strong data-i18n="card5Title">印刷</strong><span data-i18n="card5Body">A4用のWi-Fi案内を作り、QRコードとSSIDを掲示できます。</span></li>
+        <li><strong data-i18n="card5Title">印刷</strong><span data-i18n="card5Body">A4に大きく1枚、または名刺サイズで8枚印刷できます。</span></li>
         <li><strong data-i18n="card6Title">NFCタグ</strong><span data-i18n="card6Body">対応AndroidブラウザではWi-Fi情報をNFCタグへ書き込めます（Experimental）。</span></li>
       </ul>
       <h3 data-i18n="helpPrivacyTitle">プライバシー</h3>
@@ -1037,20 +1079,71 @@
         <li data-i18n="helpNoteQr">QRコードの中には接続に必要なWi-Fi情報が含まれます。QR画像を渡した相手はその情報を利用できます。</li>
         <li data-i18n="helpNoteSaved">保存済みWi-Fiのパスワードはブラウザの保存領域に保持されます。共有端末では保存しないでください。</li>
         <li data-i18n="helpNoteOpen">Enterprise/EAP Wi-Fiや証明書を使う接続設定には対応していません。</li>
-        <li data-i18n="helpNotePrint">印刷前に「印刷用レイアウト」を開いてください。Wi-Fi情報の変更やクリア後は再度開く必要があります。A4向けで、パスワード印刷は初期状態ではオフです。</li>
+        <li data-i18n="helpNotePrint">名刺サイズは倍率100%で印刷してください。Wi-Fi情報を変更したら「印刷用レイアウト」を開き直します。</li>
         <li data-i18n="helpNoteNfc">NFCタグ書き込みはExperimentalです。対応するWeb NFC環境でのみ利用でき、端末やWi-Fi方式によって接続動作が異なります。</li>
       </ul>
       <p class="dialog-note" data-i18n="helpOffline">QR生成・コピー・画像保存は完全ローカル処理です。Secure Contextが必要な共有やWake Lockは、ブラウザや開き方によって利用できない場合があります。</p>
-      <section class="shell section">
-        <details>
-          <summary data-i18n="buildInfo">Build information</summary>
-          <div class="build-grid">
-            <div class="build-item"><span data-i18n="appVersion">App version</span><strong id="buildVersion">—</strong></div>
-            <div class="build-item"><span data-i18n="builtAt">Built at</span><strong id="builtAt">—</strong></div>
-            <div class="build-item"><span data-i18n="dependencies">Embedded dependencies</span><strong id="dependencyCount">0</strong></div>
-          </div>
+      <details class="build-details">
+        <summary>
+          <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
+          <span data-i18n="buildInfo">アプリ情報</span>
+          <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <dl class="about-list">
+          <div class="about-row"><dt data-i18n="appVersion">バージョン</dt><dd id="buildVersion">—</dd></div>
+          <div class="about-row"><dt data-i18n="appLicense">ライセンス</dt><dd>MIT License</dd></div>
+          <div class="about-row"><dt data-i18n="builtAt">生成日時</dt><dd id="builtAt">—</dd></div>
+        </dl>
+        <details class="license-details">
+          <summary data-i18n="licenseTextTitle">ライセンス全文</summary>
+          <pre class="license-text" id="appLicenseText">MIT License
+
+Copyright (c) 2026 ttomohisa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
         </details>
-      </section>
+        <details class="license-details" id="qrLicenseDetails">
+          <summary data-i18n="libraryLicenseTitle">使用ライブラリ・ライセンス</summary>
+          <dl class="about-list"><div class="about-row"><dt>QRCode for JavaScript</dt><dd>MIT License</dd></div></dl>
+          <pre class="license-text" id="qrLicenseText">MIT License
+
+Copyright (c) 2009 Kazuhiko Arase
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+        </details>
+      </details>
       <!-- APP:HELP:END -->
     </div>
   </dialog>
@@ -2455,61 +2548,61 @@ global.QRCode=localRequire('./index');global.QRErrorCorrectLevel=localRequire('.
       const translations = {
         ja: {
           brandMeta: 'Wi-Fi情報をQRコード等で共有', switchLanguage: '英語に切り替え', helpTitle: '使い方と注意事項', close: '閉じる',
-          introTitle: 'Wi-Fiを共有', lead: 'Wi-Fiの名前とパスワードから、接続用のQRコードを作れます。', localBadge: '完全ローカル処理',
-          workspaceTitle: 'Wi-Fi情報', workspaceBody: 'SSIDとパスワードをセットで共有できます。',
+          introTitle: 'Wi-Fiを共有', lead: 'Wi-Fi接続用のQRコードを作れます。', localBadge: '完全ローカル処理',
+          workspaceTitle: 'Wi-Fi情報',
           ssidLabel: 'ネットワーク名（SSID）', ssidPlaceholder: 'MyHomeWiFi', passwordLabel: 'パスワード', passwordPlaceholder: 'Wi-Fiパスワード',
           securityLabel: 'セキュリティ', securityWpa: 'WPA / WPA2 / WPA3', securityNone: 'パスワードなし', hiddenLabel: 'SSIDを非公開にしている', hiddenHint: '通常はオフのままで構いません。',
           clearCurrent: '入力中のWi-Fiをクリア', clearCurrentConfirmTitle: '入力中のWi-Fiをクリアしますか？', clearCurrentConfirmMessage: '現在のSSIDとパスワード、作成したQRコードや印刷用レイアウトを消します。保存済みWi-Fiは残ります。', clearCurrentConfirmButton: 'クリアする', printUnprepared: '印刷する前に「印刷用レイアウト」を開いてください。',
-          showPassword: 'パスワードを表示', hidePassword: 'パスワードを隠す', showQr: 'QRコードを表示', otherWays: 'Wi-Fi情報をほかの方法で共有', otherWaysBody: '共有・個別コピー・大きく表示・印刷を利用できます。対応端末ではNFCタグ書き込みも試せます。',
-          share: 'Wi-Fi情報を共有', copyPassword: 'パスワードをコピー', copySsid: 'SSIDをコピー', largeDisplay: '大きく表示', printLayout: '印刷用レイアウト', nfcWrite: 'NFCタグに書き込む', privacyShort: 'SSIDとパスワードはサーバーへ送信されません。保存を選んだ場合のみ、この端末のブラウザ内に保存します。',
-          savedTitle: '保存済みWi-Fi', savedEmpty: 'よく使うWi-Fiをこの端末に保存できます。', saveProfile: 'このWi-Fiを保存', clearSaved: 'すべて削除', loadSaved: '呼び出す', deleteSaved: '削除', hiddenSaved: '非公開SSID', saveProfileDialogTitle: 'このWi-Fiを保存', profileNameLabel: '表示名', profileNamePlaceholder: '自宅', saveProfileNote: 'SSIDとパスワードをこの端末のブラウザ内に保存します。OSのパスワード管理機能とは異なります。', cancel: 'キャンセル', save: '保存する', update: '更新する',
+          showPassword: 'パスワードを表示', hidePassword: 'パスワードを隠す', showQr: 'QRコードを表示', otherWays: 'ほかの共有方法',
+          share: 'Wi-Fi情報を共有', copyPassword: 'パスワードをコピー', copySsid: 'SSIDをコピー', largeDisplay: '大きく表示', printLayout: '印刷用レイアウト', nfcWrite: 'NFCタグに書き込む', privacyShort: 'SSIDとパスワードはサーバーに送りません。',
+          savedTitle: '保存済みWi-Fi', saveProfile: 'このWi-Fiを保存', clearSaved: 'すべて削除', loadSaved: '呼び出す', deleteSaved: '削除', hiddenSaved: '非公開SSID', saveProfileDialogTitle: 'このWi-Fiを保存', profileNameLabel: '表示名', profileNamePlaceholder: '自宅', saveProfileNote: 'SSIDとパスワードをこの端末のブラウザ内に保存します。OSのパスワード管理機能とは異なります。', cancel: 'キャンセル', save: '保存する', update: '更新する',
           previewTitle: 'QRプレビュー', previewBody: 'QRコードを作るとここにも表示されます。', previewEmpty: 'Wi-Fi情報を入力してQRコードを表示してください。',
           guaranteesTitle: '共有方法',
           card1Title: 'QRコード', card1Body: '相手のスマホのカメラで読み取り、OSの案内からWi-Fiへ接続します。',
           card2Title: '端末の共有機能', card2Body: '対応ブラウザでは共有シートを開き、AirDropやQuick Shareなどへ渡せます。',
           card3Title: 'コピー', card3Body: 'SSIDまたはパスワードを個別にコピーして、設定画面へ貼り付けられます。',
           card4Title: '大きく表示', card4Body: 'PCやQR非対応端末へ手入力するとき、画面いっぱいに表示します。',
-          card5Title: '印刷', card5Body: 'A4用のWi-Fi案内を作り、QRコードとSSIDを掲示できます。',
+          card5Title: '印刷', card5Body: 'A4に大きく1枚、または名刺サイズで8枚印刷できます。',
           card6Title: 'NFCタグ', card6Body: '対応AndroidブラウザではWi-Fi情報をNFCタグへ書き込めます（Experimental）。',
-          buildInfo: 'ビルド情報', appVersion: 'アプリバージョン', builtAt: '生成日時', dependencies: '内包依存数', footer: 'Wi-Fi情報をブラウザで共有',
+          buildInfo: 'アプリ情報', appVersion: 'バージョン', appLicense: 'ライセンス', builtAt: '生成日時', licenseTextTitle: 'ライセンス全文', libraryLicenseTitle: '使用ライブラリ・ライセンス',
           helpClearCurrent: '「入力中のWi-Fiをクリア」を選び、確認すると入力とQR・大きく表示・印刷の内容をリセットします。保存済みWi-Fi、言語、変更したPNGファイル名は残ります。コピー・共有・保存・印刷済みの内容は取り消せません。',
-          helpBasicsTitle: '基本操作', helpStep1: 'ネットワーク名（SSID）とパスワードを入力します。', helpStep2: '通常は「WPA / WPA2 / WPA3」のまま使います。パスワードなしのWi-Fiではセキュリティを切り替えてください。', helpStep3: '「QRコードを表示」を押し、相手のスマホのカメラで読み取ります。共有・コピー・大きく表示・印刷も利用できます。', helpStep4: 'よく使うWi-Fiは「このWi-Fiを保存」を選ぶと、この端末のブラウザ内から呼び出せます。',
+          helpBasicsTitle: '基本操作', helpStep1: 'ネットワーク名（SSID）とパスワードを入力します。', helpStep2: '通常は「WPA / WPA2 / WPA3」のまま使います。パスワードなしのWi-Fiではセキュリティを切り替えてください。', helpStep3: '「QRコードを表示」を押し、相手のスマホのカメラで読み取ります。コピーや印刷は「ほかの共有方法」にあります。', helpStep4: 'よく使うWi-Fiは「このWi-Fiを保存」を選ぶと、この端末のブラウザ内から呼び出せます。',
           helpPrivacyTitle: 'プライバシー', helpPrivacyBody: '入力したSSIDとパスワードはブラウザ内だけで処理され、このアプリからサーバーへ送信されません。保存を選んだWi-Fiだけ、この端末のブラウザ内に保存します。', helpNotesTitle: '注意事項',
 
-          helpNoteConnect: 'QRコードを読み取った後のWi-Fi接続操作は、相手のOSやカメラアプリの対応状況に依存します。', helpNoteShare: '「共有する」はWeb Share API対応ブラウザで利用できます。共有先や表示内容はOSにより異なります。', helpNoteQr: 'QRコードにはWi-Fiの接続情報が含まれます。画像を渡した相手はその情報を利用できます。保存や共有の途中でWi-Fi情報を変えた場合は、もう一度QRコードを作ってください。', helpNoteSaved: '保存済みWi-Fiのパスワードはブラウザの保存領域に保持されます。共有端末では保存しないでください。', helpNoteOpen: 'Enterprise/EAP Wi-Fiや証明書を使う接続設定には対応していません。', helpNotePrint: '印刷前に「印刷用レイアウト」を開いてください。Wi-Fi情報の変更やクリア後は再度開く必要があります。A4向けで、パスワード印刷は初期状態ではオフです。', helpNoteNfc: 'NFCタグ書き込みはExperimentalです。対応するWeb NFC環境でのみ利用でき、端末やWi-Fi方式によって接続動作が異なります。', helpOffline: 'QR生成・コピー・画像保存・印刷レイアウト生成は完全ローカル処理です。共有・Wake Lock・NFCタグ書き込みは、ブラウザや開き方によって利用できない場合があります。',
-          outputFilenameLabel: 'PNGファイル名', outputFilenameHint: '保存・画像共有に使う名前です。.pngは自動で付きます。空欄ならSSIDから付けます。', helpExportName: 'QR画面のPNGファイル名は保存・画像共有の前に変更できます。変更した名前はこのページを閉じるまで保持し、空欄ならSSIDから付けます。',
+          helpNoteConnect: 'QRコードを読み取った後のWi-Fi接続操作は、相手のOSやカメラアプリの対応状況に依存します。', helpNoteShare: '「共有する」はWeb Share API対応ブラウザで利用できます。共有先や表示内容はOSにより異なります。', helpNoteQr: 'QRコードにはWi-Fiの接続情報が含まれます。画像を渡した相手はその情報を利用できます。保存や共有の途中でWi-Fi情報を変えた場合は、もう一度QRコードを作ってください。', helpNoteSaved: '保存済みWi-Fiのパスワードはブラウザの保存領域に保持されます。共有端末では保存しないでください。', helpNoteOpen: 'Enterprise/EAP Wi-Fiや証明書を使う接続設定には対応していません。', helpNotePrint: '名刺サイズは倍率100%で印刷してください。Wi-Fi情報を変更したら「印刷用レイアウト」を開き直します。', helpNoteNfc: 'NFCタグ書き込みはExperimentalです。対応するWeb NFC環境でのみ利用でき、端末やWi-Fi方式によって接続動作が異なります。', helpOffline: 'QR生成・コピー・画像保存・印刷レイアウト生成は完全ローカル処理です。共有・Wake Lock・NFCタグ書き込みは、ブラウザや開き方によって利用できない場合があります。',
+          outputFilenameLabel: 'PNGファイル名', helpExportName: 'QR画面のPNGファイル名は保存・画像共有の前に変更できます。変更した名前はこのページを閉じるまで保持し、空欄ならSSIDから付けます。',
           qrDialogTitle: 'Wi-Fi QRコード', qrScanHint: '相手のスマホのカメラで読み取ってください。', saveQr: 'QR画像を保存', shareQr: 'QR画像を共有', largeDisplayTitle: 'Wi-Fi情報',
-          printDialogTitle: '印刷用レイアウト', printScanHint: 'カメラでQRコードを読み取って接続', printPassword: 'パスワードも印刷する', printPasswordHint: '初期状態ではQRコードとSSIDだけを印刷します。', printNow: '印刷する',
+          printDialogTitle: '印刷用レイアウト', printFormatLabel:'印刷形式', printFormatPoster:'A4に1枚', printFormatCards:'名刺サイズ8枚（91 × 55 mm）', printScanHint: 'カメラでQRコードを読み取って接続', printPassword: 'パスワードを文字で印刷', printPasswordHint: 'オフでも、パスワード付きWi-FiのQRコードにはパスワードが含まれます。', printNow: '印刷する',
           nfcDialogTitle: 'NFCタグ書き込み', nfcLead: '対応するAndroidブラウザから、Wi-Fi接続情報をNDEF対応NFCタグへ書き込みます。', nfcWarning: 'タグの既存内容は上書きされます。書き込んだタグを読み取れる人はWi-Fi情報を利用できます。', nfcCompatibility: 'Web NFC対応ブラウザのHTTPS版で利用できます。WEP・非公開SSID・WPA3専用ネットワークでは利用できない、または接続できない場合があります。', startNfcWrite: '書き込みを開始', nfcReady: 'NFCタグにスマホを近づけてください。', nfcWritten: 'NFCタグへ書き込みました。', nfcUnsupported: 'この環境ではNFCタグ書き込みを利用できません。対応するAndroidブラウザでBrowser Kittyの公開ページを開いてください。', nfcInsecure: 'NFCタグ書き込みはBrowser Kittyの公開ページから利用してください。', nfcWepUnsupported: 'NFCタグ書き込みはWEPに対応していません。QRコードを利用してください。', nfcHiddenUnsupported: 'NFCタグ書き込みは非公開SSIDに対応していません。QRコードを利用してください。', nfcSsidTooLong: 'SSIDがNFCタグ用の上限（UTF-8で32バイト）を超えています。', nfcPasswordTooLong: 'パスワードがNFCタグ用の上限（UTF-8で64バイト）を超えています。', nfcWriteDenied: 'NFCの使用が許可されませんでした。ブラウザの権限設定を確認してください。', nfcWriteFailed: 'NFCタグへ書き込めませんでした。対応するNDEFタグを近づけて、もう一度試してください。',
           savedLoaded: '保存済みWi-Fiを呼び出しました。', savedCreated: 'Wi-Fiをこの端末に保存しました。', savedUpdated: '保存済みWi-Fiを更新しました。', savedDeleted: '保存済みWi-Fiを削除しました。', savedCleared: '保存済みWi-Fiをすべて削除しました。', saveFailed: 'Wi-Fiを保存できませんでした。このブラウザの保存設定を確認してください。', deleteConfirmTitle: '保存済みWi-Fiを削除', deleteConfirmMessage: '「{name}」をこの端末から削除しますか？', clearConfirmTitle: '保存済みWi-Fiをすべて削除', clearConfirmMessage: '保存しているWi-Fi情報をすべてこの端末から削除しますか？', confirmDelete: '削除する', needSsid: 'ネットワーク名（SSID）を入力してください。', ssidTooLong: 'ネットワーク名はUTF-8で32バイト以内にしてください。', needPassword: 'Wi-Fiパスワードを入力してください。', invalidWpaPassword: 'WPAのパスワードは8〜63バイト、または64桁の16進数で入力してください。', shareQrUnsupported: 'この端末ではQR画像を直接共有できません。画像を保存してから共有してください。', qrFailed: 'QRコードを作成できませんでした。入力内容を確認してください。', qrExportChanged: 'Wi-Fi情報が変わりました。QRコードをもう一度作ってください。', qrSaveFailed: 'QR画像を保存できませんでした。もう一度試してください。', copiedSsid: 'SSIDをコピーしました。', copiedPassword: 'パスワードをコピーしました。', copyFailed: 'コピーできませんでした。長押しして選択してください。', shareUnsupported: 'このブラウザでは共有機能を利用できません。', shareAvailable: '端末の共有機能を利用できます。', shareCancelled: '共有をキャンセルしました。', shareFailed: '共有できませんでした。QRコードまたはコピーを利用してください。', savedQr: 'QR画像を保存しました。', openNetwork: 'パスワードなし', wakeUnavailable: '画面を消さない機能はこの環境では利用できません。'
         },
         en: {
           brandMeta: 'Share Wi-Fi by QR code and more', switchLanguage: 'Switch to Japanese', helpTitle: 'How to use & notes', close: 'Close',
-          introTitle: 'Share Wi-Fi', lead: 'Create a Wi-Fi QR code from the network name and password.', localBadge: 'Fully local processing',
-          workspaceTitle: 'Wi-Fi details', workspaceBody: 'Share the SSID and password together.',
+          introTitle: 'Share Wi-Fi', lead: 'Make a QR code for your Wi-Fi.', localBadge: 'Fully local processing',
+          workspaceTitle: 'Wi-Fi details',
           ssidLabel: 'Network name (SSID)', ssidPlaceholder: 'MyHomeWiFi', passwordLabel: 'Password', passwordPlaceholder: 'Wi-Fi password',
           securityLabel: 'Security', securityWpa: 'WPA / WPA2 / WPA3', securityNone: 'No password', hiddenLabel: 'Hidden SSID', hiddenHint: 'Leave this off for most networks.',
           clearCurrent: 'Clear current Wi-Fi', clearCurrentConfirmTitle: 'Clear current Wi-Fi?', clearCurrentConfirmMessage: 'This clears the SSID, password, QR code, and prepared print layout. Saved Wi-Fi entries are kept.', clearCurrentConfirmButton: 'Clear', printUnprepared: 'Open Print layout before printing.',
-          showPassword: 'Show password', hidePassword: 'Hide password', showQr: 'Show QR code', otherWays: 'Share Wi-Fi details another way', otherWaysBody: 'Use system share, individual copy, large display, or print. NFC tag writing is also available on supported devices.',
-          share: 'Share Wi-Fi details', copyPassword: 'Copy password', copySsid: 'Copy SSID', largeDisplay: 'Large display', printLayout: 'Print layout', nfcWrite: 'Write NFC tag', privacyShort: 'SSID and password are not sent to a server. They are stored in this browser only when you choose Save.',
-          savedTitle: 'Saved Wi-Fi', savedEmpty: 'Save frequently used Wi-Fi details on this device.', saveProfile: 'Save this Wi-Fi', clearSaved: 'Delete all', loadSaved: 'Load', deleteSaved: 'Delete', hiddenSaved: 'Hidden SSID', saveProfileDialogTitle: 'Save this Wi-Fi', profileNameLabel: 'Display name', profileNamePlaceholder: 'Home', saveProfileNote: 'The SSID and password will be stored in this browser on this device. This is not the same as the OS password manager.', cancel: 'Cancel', save: 'Save', update: 'Update',
+          showPassword: 'Show password', hidePassword: 'Hide password', showQr: 'Show QR code', otherWays: 'More ways to share',
+          share: 'Share Wi-Fi details', copyPassword: 'Copy password', copySsid: 'Copy SSID', largeDisplay: 'Large display', printLayout: 'Print layout', nfcWrite: 'Write NFC tag', privacyShort: 'This app does not upload your SSID or password.',
+          savedTitle: 'Saved Wi-Fi', saveProfile: 'Save this Wi-Fi', clearSaved: 'Delete all', loadSaved: 'Load', deleteSaved: 'Delete', hiddenSaved: 'Hidden SSID', saveProfileDialogTitle: 'Save this Wi-Fi', profileNameLabel: 'Display name', profileNamePlaceholder: 'Home', saveProfileNote: 'The SSID and password will be stored in this browser on this device. This is not the same as the OS password manager.', cancel: 'Cancel', save: 'Save', update: 'Update',
           previewTitle: 'QR preview', previewBody: 'Your QR code will also appear here.', previewEmpty: 'Enter Wi-Fi details and show the QR code.',
           guaranteesTitle: 'Sharing methods',
           card1Title: 'QR code', card1Body: 'Scan with the other phone camera and follow the OS prompt to join Wi-Fi.',
           card2Title: 'System share', card2Body: 'On supported browsers, open the system share sheet for AirDrop, Quick Share, and other apps.',
           card3Title: 'Copy', card3Body: 'Copy the SSID or password individually and paste it into the Wi-Fi settings.',
           card4Title: 'Large display', card4Body: 'Show the credentials full-screen for manual entry on a PC or QR-incompatible device.',
-          card5Title: 'Print', card5Body: 'Create an A4 Wi-Fi sign with the QR code and SSID.',
+          card5Title: 'Print', card5Body: 'Print one large A4 sign or eight business cards on one A4 sheet.',
           card6Title: 'NFC tag', card6Body: 'On supported Android browsers, write Wi-Fi details to an NFC tag (Experimental).',
-          buildInfo: 'Build information', appVersion: 'App version', builtAt: 'Built at', dependencies: 'Embedded dependencies', footer: 'Share Wi-Fi details in your browser',
+          buildInfo: 'App information', appVersion: 'Version', appLicense: 'License', builtAt: 'Built at', licenseTextTitle: 'Full license text', libraryLicenseTitle: 'Libraries and licenses',
           helpClearCurrent: 'Choose Clear current Wi-Fi and confirm to reset the form, QR, large display, and print layout. Saved Wi-Fi, language, and edited PNG filenames are kept. Previously copied, shared, saved, or printed content cannot be recalled.',
-          helpBasicsTitle: 'Basics', helpStep1: 'Enter the network name (SSID) and password.', helpStep2: 'For most networks, keep WPA / WPA2 / WPA3 selected. Switch security for open networks.', helpStep3: 'Tap Show QR code and scan it with the other phone camera. Share, Copy, Large display, and Print are also available.', helpStep4: 'For frequently used networks, choose Save this Wi-Fi to load the details later from this browser.',
+          helpBasicsTitle: 'Basics', helpStep1: 'Enter the network name (SSID) and password.', helpStep2: 'For most networks, keep WPA / WPA2 / WPA3 selected. Switch security for open networks.', helpStep3: 'Tap Show QR code and scan it with the other phone camera. Open “More ways to share” to copy or print.', helpStep4: 'For frequently used networks, choose Save this Wi-Fi to load the details later from this browser.',
           helpPrivacyTitle: 'Privacy', helpPrivacyBody: 'SSID and password are processed only in the browser and are not sent to a server by this app. Only Wi-Fi details you explicitly save are stored in this browser.', helpNotesTitle: 'Notes',
 
-          helpNoteConnect: 'What happens after scanning depends on the recipient OS and camera app support.', helpNoteShare: 'Share uses the Web Share API. Available destinations and presentation vary by OS.', helpNoteQr: 'The QR code contains Wi-Fi connection details. Anyone who receives it can use them. If you edit the Wi-Fi details while exporting or sharing, generate the QR code again.', helpNoteSaved: 'Saved Wi-Fi passwords are kept in browser storage. Do not save them on a shared device.', helpNoteOpen: 'Enterprise/EAP Wi-Fi and certificate provisioning are not supported.', helpNotePrint: 'Open Print layout before printing, and reopen it after changing or clearing Wi-Fi details. The layout is designed for A4. Printing the password is off by default.', helpNoteNfc: 'NFC tag writing is Experimental. It works only in supported Web NFC environments, and connection behavior varies by device and Wi-Fi mode.', helpOffline: 'QR generation, copy, image saving, and print layout generation are fully local. Share, Wake Lock, and NFC tag writing may be unavailable depending on the browser and how the page is opened.',
-          outputFilenameLabel: 'PNG filename', outputFilenameHint: 'Used for saving and image sharing. .png is added automatically. Leave blank to use the SSID.', helpExportName: 'Before saving or sharing the QR image, edit its PNG filename in the QR view. Your edited name stays until you close this page; leave it blank to use the SSID.',
+          helpNoteConnect: 'What happens after scanning depends on the recipient OS and camera app support.', helpNoteShare: 'Share uses the Web Share API. Available destinations and presentation vary by OS.', helpNoteQr: 'The QR code contains Wi-Fi connection details. Anyone who receives it can use them. If you edit the Wi-Fi details while exporting or sharing, generate the QR code again.', helpNoteSaved: 'Saved Wi-Fi passwords are kept in browser storage. Do not save them on a shared device.', helpNoteOpen: 'Enterprise/EAP Wi-Fi and certificate provisioning are not supported.', helpNotePrint: 'Print business cards at 100% scale. Reopen Print layout after changing Wi-Fi details.', helpNoteNfc: 'NFC tag writing is Experimental. It works only in supported Web NFC environments, and connection behavior varies by device and Wi-Fi mode.', helpOffline: 'QR generation, copy, image saving, and print layout generation are fully local. Share, Wake Lock, and NFC tag writing may be unavailable depending on the browser and how the page is opened.',
+          outputFilenameLabel: 'PNG filename', helpExportName: 'Before saving or sharing the QR image, edit its PNG filename in the QR view. Your edited name stays until you close this page; leave it blank to use the SSID.',
           qrDialogTitle: 'Wi-Fi QR code', qrScanHint: 'Scan this with the other phone camera.', saveQr: 'Save QR image', shareQr: 'Share QR image', largeDisplayTitle: 'Wi-Fi details',
-          printDialogTitle: 'Print layout', printScanHint: 'Scan the QR code with the camera to connect', printPassword: 'Print the password too', printPasswordHint: 'By default, only the QR code and SSID are printed.', printNow: 'Print',
+          printDialogTitle: 'Print layout', printFormatLabel:'Layout', printFormatPoster:'A4 sign', printFormatCards:'8 business cards (91 × 55 mm)', printScanHint: 'Scan the QR code with the camera to connect', printPassword: 'Print password as text', printPasswordHint: 'For a protected network, the QR code still contains the password when this is off.', printNow: 'Print',
           nfcDialogTitle: 'Write NFC tag', nfcLead: 'Write Wi-Fi connection details to an NDEF-compatible NFC tag from a supported Android browser.', nfcWarning: 'Existing tag contents will be overwritten. Anyone who can read the written tag can use the Wi-Fi details.', nfcCompatibility: 'Available on Web NFC browsers over HTTPS. WEP, hidden SSIDs, and WPA3-only networks may be unsupported or may not connect.', startNfcWrite: 'Start writing', nfcReady: 'Hold an NFC tag near your phone.', nfcWritten: 'Wi-Fi details were written to the NFC tag.', nfcUnsupported: 'NFC tag writing is not available in this environment. Open the Browser Kitty page in a supported Android browser.', nfcInsecure: 'Use the published Browser Kitty page for NFC tag writing.', nfcWepUnsupported: 'NFC tag writing does not support WEP. Use the QR code instead.', nfcHiddenUnsupported: 'NFC tag writing does not support hidden SSIDs. Use the QR code instead.', nfcSsidTooLong: 'The SSID exceeds the NFC limit of 32 UTF-8 bytes.', nfcPasswordTooLong: 'The password exceeds the NFC limit of 64 UTF-8 bytes.', nfcWriteDenied: 'NFC permission was not granted. Check the browser permission settings.', nfcWriteFailed: 'Could not write to the NFC tag. Hold a compatible NDEF tag near the phone and try again.',
           savedLoaded: 'Saved Wi-Fi loaded.', savedCreated: 'Wi-Fi saved on this device.', savedUpdated: 'Saved Wi-Fi updated.', savedDeleted: 'Saved Wi-Fi deleted.', savedCleared: 'All saved Wi-Fi details deleted.', saveFailed: 'Could not save Wi-Fi details. Check this browser storage settings.', deleteConfirmTitle: 'Delete saved Wi-Fi', deleteConfirmMessage: 'Delete “{name}” from this device?', clearConfirmTitle: 'Delete all saved Wi-Fi', clearConfirmMessage: 'Delete all saved Wi-Fi details from this device?', confirmDelete: 'Delete', needSsid: 'Enter the network name (SSID).', ssidTooLong: 'The network name must be 32 UTF-8 bytes or fewer.', needPassword: 'Enter the Wi-Fi password.', invalidWpaPassword: 'For WPA, enter 8–63 UTF-8 bytes or exactly 64 hexadecimal characters.', shareQrUnsupported: 'This device cannot share the QR image directly. Save the image first, then share it.', qrFailed: 'Could not create the QR code. Check the entered details.', qrExportChanged: 'Wi-Fi details changed. Generate the QR code again.', qrSaveFailed: 'Could not save the QR image. Please try again.', copiedSsid: 'SSID copied.', copiedPassword: 'Password copied.', copyFailed: 'Could not copy. Select and copy the text manually.', shareUnsupported: 'System sharing is not available in this browser.', shareAvailable: 'System sharing is available on this device.', shareCancelled: 'Share cancelled.', shareFailed: 'Could not share. Use the QR code or copy instead.', savedQr: 'QR image saved.', openNetwork: 'No password', wakeUnavailable: 'Keep-screen-on is not available in this environment.'
         }
@@ -2554,6 +2647,9 @@ global.QRCode=localRequire('./index');global.QRErrorCorrectLevel=localRequire('.
         lastPayload=''; preparedPrintPayload='';
         $('#qrPreviewWrap').hidden=true; $('#qrEmpty').hidden=false;
         $('#printSheet').dataset.ready='false'; $('#printPasswordCheckbox').checked=false;
+        $('#printSheet').dataset.format='poster'; $('#printFormat').value='poster';
+        $('#printPreviewPoster').hidden=false; $('#printPreviewCardPage').hidden=true;
+        $('#printPreviewCards').replaceChildren(); $('#printSheetCards').replaceChildren();
         ['printPreviewPasswordRow','printSheetPasswordRow'].forEach(id=>$('#'+id).hidden=true);
         ['qrPreviewSsid','qrDialogSsid','largeSsid','largePassword','printPreviewSsid','printSheetSsid','printPreviewPassword','printSheetPassword'].forEach(id=>$('#'+id).textContent='');
         // Reset the bitmap as well as the surrounding text and visibility.
@@ -2593,7 +2689,6 @@ global.QRCode=localRequire('./index');global.QRErrorCorrectLevel=localRequire('.
         $('#languageButton').textContent = language === 'ja' ? 'EN' : 'JA';
         document.title = language === 'ja' ? APP_CONFIG.nameJa : APP_CONFIG.name;
         $('#brandName').textContent = language === 'ja' ? APP_CONFIG.nameJa : APP_CONFIG.name;
-        $('#footerName').textContent = language === 'ja' ? APP_CONFIG.nameJa : APP_CONFIG.name;
         setValidation(validationKey);
         updatePasswordToggleLabel();
         updateShareSupport();
@@ -2663,7 +2758,7 @@ global.QRCode=localRequire('./index');global.QRErrorCorrectLevel=localRequire('.
       function renderSavedProfiles() {
         const list=$('#savedList'); list.replaceChildren();
         $('#savedCount').textContent=String(savedProfiles.length); $('#savedCount').setAttribute('aria-label',String(savedProfiles.length));
-        $('#savedEmpty').hidden=savedProfiles.length>0; list.hidden=savedProfiles.length===0; $('#clearSavedButton').hidden=savedProfiles.length===0;
+        $('#savedHead').hidden=savedProfiles.length===0; list.hidden=savedProfiles.length===0; $('#clearSavedButton').hidden=savedProfiles.length===0;
         savedProfiles.forEach(profile=>{
           const card=document.createElement('article'); card.className='saved-card'; card.dataset.id=profile.id;
           const main=document.createElement('div'); main.className='saved-card-main';
@@ -2881,6 +2976,23 @@ global.QRCode=localRequire('./index');global.QRErrorCorrectLevel=localRequire('.
           if ($('#nfcDialog').open && state.dataset.tone!=='success') button.disabled=false;
         }
       }
+      function renderPrintCards(target, details, qr, showPassword, size) {
+        target.replaceChildren(...Array.from({length:8},()=>{
+          const card=document.createElement('div');card.className='print-business-card';
+          const canvas=document.createElement('canvas');renderQr(canvas,qr,size);
+          const copy=document.createElement('div');copy.className='print-business-copy';
+          const title=document.createElement('span');title.textContent='Wi-Fi';
+          const ssid=document.createElement('strong');ssid.textContent=details.ssid;
+          copy.append(title,ssid);
+          if(showPassword){
+            const password=document.createElement('span');password.className='print-business-password';
+            password.textContent=t('passwordLabel')+': '+details.password;
+            if(details.password.length>100)card.dataset.dense='';
+            copy.append(password);
+          }
+          card.append(canvas,copy);return card;
+        }));
+      }
       function updatePrintLayout({ prepare=false } = {}) {
         const details=getDetails(); const payload=buildWifiPayload(details);
         // Only opening Print layout may prepare a changed network. Updates must
@@ -2891,12 +3003,21 @@ global.QRCode=localRequire('./index');global.QRErrorCorrectLevel=localRequire('.
         renderQr($('#printPreviewQr'),qr,720); renderQr($('#printSheetQr'),qr,1200);
         $('#printPreviewPassword').textContent=details.password; $('#printSheetPassword').textContent=details.password;
         $('#printPreviewPasswordRow').hidden=!showPassword; $('#printSheetPasswordRow').hidden=!showPassword;
+        const cards=$('#printFormat').value==='cards';
+        $('#printSheet').dataset.format=cards?'cards':'poster';
+        $('#printPreviewPoster').hidden=cards; $('#printPreviewCardPage').hidden=!cards;
+        if(cards){
+          renderPrintCards($('#printPreviewCards'),details,qr,showPassword,300);
+          renderPrintCards($('#printSheetCards'),details,qr,showPassword,640);
+        }else{
+          $('#printPreviewCards').replaceChildren(); $('#printSheetCards').replaceChildren();
+        }
         preparedPrintPayload=payload; $('#printSheet').dataset.ready='true';
         return true;
       }
       function openPrintDialog() {
         const details=getDetails(); const error=validate(details); const invalidField=setValidation(error); if(error){invalidField?.focus();return;}
-        $('#printPasswordCheckbox').checked=false; if (updatePrintLayout({prepare:true})) $('#printDialog').showModal();
+        $('#printPasswordCheckbox').checked=false; $('#printFormat').value='poster'; if (updatePrintLayout({prepare:true})) $('#printDialog').showModal();
       }
       function printLayout() { if (updatePrintLayout()) window.print(); }
       window.addEventListener('beforeprint',()=>{
@@ -2938,7 +3059,7 @@ global.QRCode=localRequire('./index');global.QRErrorCorrectLevel=localRequire('.
       $('#saveProfileButton').addEventListener('click',openSaveProfileDialog); $('#confirmSaveProfile').addEventListener('click',confirmSaveProfile); $('#cancelSaveProfile').addEventListener('click',()=>closeDialog($('#saveProfileDialog'))); $('#closeSaveProfileDialog').addEventListener('click',()=>closeDialog($('#saveProfileDialog')));
       $('#clearSavedButton').addEventListener('click',clearProfiles); $('#savedList').addEventListener('click',event=>{const button=event.target.closest('button[data-action]');if(!button)return;button.dataset.action==='load'?loadProfile(button.dataset.id):deleteProfile(button.dataset.id);});
       $('#closeQrDialog').addEventListener('click',()=>closeDialog($('#qrDialog'))); $('#closeLargeDisplay').addEventListener('click',()=>closeDialog($('#largeDisplayDialog')));
-      $('#closePrintDialog').addEventListener('click',()=>closeDialog($('#printDialog'))); $('#cancelPrint').addEventListener('click',()=>closeDialog($('#printDialog'))); $('#confirmPrint').addEventListener('click',printLayout); $('#printPasswordCheckbox').addEventListener('change',updatePrintLayout);
+      $('#closePrintDialog').addEventListener('click',()=>closeDialog($('#printDialog'))); $('#cancelPrint').addEventListener('click',()=>closeDialog($('#printDialog'))); $('#confirmPrint').addEventListener('click',printLayout); $('#printPasswordCheckbox').addEventListener('change',updatePrintLayout); $('#printFormat').addEventListener('change',updatePrintLayout);
       $('#closeNfcDialog').addEventListener('click',()=>closeDialog($('#nfcDialog'))); $('#cancelNfc').addEventListener('click',()=>closeDialog($('#nfcDialog'))); $('#confirmNfcWrite').addEventListener('click',writeNfcTag);
       $('#nfcDialog').addEventListener('cancel',abortNfcWrite); $('#nfcDialog').addEventListener('close',abortNfcWrite);
       window.addEventListener('pagehide',abortNfcWrite);
@@ -2947,7 +3068,10 @@ global.QRCode=localRequire('./index');global.QRErrorCorrectLevel=localRequire('.
       [$('#qrDialog'),$('#largeDisplayDialog')].forEach(dialog=>{dialog.addEventListener('close',()=>{if(!$('#qrDialog').open&&!$('#largeDisplayDialog').open)releaseWakeLock();});});
       [helpDialog,$('#saveProfileDialog'),$('#qrDialog'),$('#largeDisplayDialog'),$('#printDialog'),$('#nfcDialog')].forEach(dialog=>dialog.addEventListener('click',event=>{if(dialog===helpDialog&&event.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeDialog(dialog);}));
 
-      $('#versionBadge').textContent=`v${APP_CONFIG.version}`; $('#buildVersion').textContent=APP_CONFIG.version; $('#builtAt').textContent=BUILD_MANIFEST.generatedAtUtc||'—'; $('#dependencyCount').textContent=String(BUILD_MANIFEST.dependencies?.length||0);
+      $('#footerVersion').textContent=`v${APP_CONFIG.version}`;
+      $('#buildVersion').textContent=APP_CONFIG.version;
+      const buildDate=new Date(BUILD_MANIFEST.generatedAtUtc||'');
+      $('#builtAt').textContent=Number.isFinite(buildDate.getTime()) ? buildDate.toISOString().slice(0,16).replace('T',' ')+' UTC' : '—';
       updatePasswordState(); applyLanguage();
     })();
   </script>

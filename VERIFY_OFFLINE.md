@@ -38,7 +38,7 @@ both languages, including a test-only QR decoder for rendered images. Actual har
    Confirming clears current details without deleting saved profiles.
 4. Test saved-profile individual and Delete all confirmations, including
    cancellation and persisted reload state.
-5. Open Print layout and confirm password text is hidden by default.
+5. Open More ways to share → Print layout and confirm password text is hidden by default. Choose business cards and confirm eight 91 × 55 mm cards fit on one A4 sheet at 100% scale. Scan a card’s QR after PDF output or printing.
    The QR itself still contains the Wi-Fi credentials.
 6. Opt in to plaintext password printing, then edit the network and
    confirm previous print contents and consent cannot leak into a new job.
@@ -47,7 +47,7 @@ both languages, including a test-only QR decoder for rendered images. Actual har
 
 - Test 320px, 360px, 520px and desktop widths, Japanese and English,
   including overflow, focus, 44px taps, dialog scrolling and the final
-  Help/Build information item.
+  **How to use & notes → App information**, including the app and QR encoder licenses.
 - Test Web Share available/unavailable and native share destinations.
   Sending data through the OS share sheet is an explicit user action.
 - Test the NFC workflow only on a supported Android browser over HTTPS

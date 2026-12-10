@@ -1,5 +1,13 @@
 # APP_SPEC.md
 
+## v1.1.5 — Compact sharing controls and A4 cards
+
+- Keep Show QR code visible as the primary action. Put other sharing actions in a collapsed, keyboard-accessible disclosure. Show the saved count and list only when there are saved entries; keep explicit Save available.
+- Keep one short introductory sentence. Omit the redundant PNG filename hint without changing the label, default, or export behavior.
+- Remove the header version badge; keep version, build timestamp and bundled licenses in Help → App information, with a desktop-only footer.
+- Offer the original single A4 sign and a 2 × 4 A4 sheet of 91 × 55 mm cards. Default to the single sign with password text off. Protected-network QR codes retain their credentials in both layouts. An edited or cleared network invalidates the prepared print output.
+- On main, build and test before publishing the versioned tag and GitHub Release with readable HTML, self-extract HTML, and ZIP.
+
 ## v1.1.4 — Credential sharing, NFC cancel safety, and compact instructions
 
 - Cancel any pending Web NFC write on explicit dialog dismissal, Escape, or pagehide using AbortSignal; keep writes single-flight and never report cancellation as a failure.
@@ -9,7 +17,7 @@
 - Add executable regressions for these cases and publish a tagged GitHub Release after the versioned main-branch build succeeds.
 - Show a one-sentence bilingual hero description of creating a Wi-Fi QR code, without a visible heading; retain an off-screen semantic h1. Tighten the space before the form.
 - Show the local-processing badge only above the 520px smartphone breakpoint; do not remove its text or desktop visibility.
-- Move all six sharing-method descriptions from the bottom expandable guide into the scrollable “How to use & notes” dialog, preserving every method in Japanese and English. Keep Build information last.
+- Move all six sharing-method descriptions from the bottom expandable guide into the scrollable “How to use & notes” dialog, preserving every method in Japanese and English. Keep App information last.
 - Remove the redundant automatic-saving sentence from the saved-profiles empty state without changing consent or actual persistence.
 - Make Clear current Wi-Fi visually subdued and require localized confirmation; Cancel, Close, Escape, and backdrop dismissal retain all current data.
 - Show secondary sharing actions as divided rows inside the single workspace border instead of nested bordered tiles; keep every action and accessible tap targets.
@@ -69,7 +77,7 @@ The app is intentionally Wi-Fi-specific. It is not a general-purpose QR generato
 - Default to `wifi-<sanitized SSID>.png`; follow SSID changes until the user edits the name. Preserve deliberate edits across QR regeneration, dialog reopen, and SSID changes for the current page session only.
 - Normalize exported filenames to one `.png` extension, replace invalid filename/control characters, handle reserved device names, limit the stem length, and fall back to the current SSID-derived name for blank/dot-only input. Filename edits do not alter QR data or invalidate the preview.
 - Keep active SSID/password validation in the selected UI language when switching languages, without changing validation rules or moving focus.
-- Provide an A4 print layout containing the SSID and QR code, with password printing opt-in and off by default.
+- Provide two A4 print layouts: one large sign (default), or eight 91 × 55 mm cards with cutting borders. Both contain the current SSID and QR code. Printing the password as readable text is opt-in and off by default; protected-network QR codes still contain the password. Reset the print format and consent when reopening for a new preparation.
 - Clear current Wi-Fi resets SSID/password, restores WPA and hidden-off, remasks the password, clears validation and transient QR/large-display/print output, and focuses SSID. It preserves saved profiles, language, and deliberate PNG filename edits without writing credentials to storage.
 - All credential edits and saved-profile loads invalidate old QR/large-display/print output and reset print-password consent. Loading a saved profile must also mask the password. Print layout must be explicitly prepared for the current details; native printing before preparation shows only a localized instruction. An unchanged prepared layout remains printable after closing its dialog.
 - Clearing current Wi-Fi does not provide secure memory erasure or recall content already copied, shared, downloaded, or printed.
@@ -99,8 +107,8 @@ The app is intentionally Wi-Fi-specific. It is not a general-purpose QR generato
 ## 7. UX and accessibility
 
 - Hide only the informational page footer at the existing smartphone breakpoint (520px and below). Functional actions remain unchanged.
-- Build information is the last item inside Help’s scrollable body and remains available at every width. Preserve its native details/summary, unique build-value IDs, and Japanese/English labels. Keyboard activation inside Help is not a backdrop click.
-- Keep the existing “Fully local processing” translation of 完全ローカル処理; unrelated privacy/footer wording is unchanged.
+- The header has no version badge. App information is the last item inside Help’s scrollable body. On every screen size it shows the version, MIT license, UTC build time, and the bundled QR encoder license. Keyboard activation inside Help is not a backdrop click.
+- Keep “Fully local processing” for 完全ローカル処理. The desktop footer lists the version, MIT License, and a GitHub link.
 
 - Mobile-first from 320px upward.
 - QR is the primary CTA; alternative methods are visually secondary.

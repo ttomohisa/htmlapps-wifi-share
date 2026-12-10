@@ -163,18 +163,20 @@ test('informational footer is hidden only at the existing 520px smartphone break
   assert.notEqual(declarations('footer').display, 'none');
 });
 
-test('build information is the final Help body item and no longer in main', () => {
+test('app information is the final Help body item and no longer in main', () => {
   const main = source.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || '';
   assert.doesNotMatch(main, /data-i18n="buildInfo"/);
+  assert.doesNotMatch(source, /versionBadge|version-badge/);
+  assert.match(source, /class="footer-link" href="https:\/\/github\.com\/ttomohisa\/htmlapps-wifi-share"/);
   const {nodes} = dialogTree('helpDialog');
-  const summary = nodes.find(node => node.attrs['data-i18n'] === 'buildInfo');
+  const summary = nodes.find(node => node.attrs['data-i18n'] === 'buildInfo')?.parent;
   assert.equal(summary?.tag, 'summary');
   assert.equal(summary.parent.tag, 'details');
-  const build = summary.parent.parent;
-  assert.equal(build.tag, 'section');
+  const build = summary.parent;
+  assert.ok(hasClass(build, 'build-details'));
   assert.ok(hasClass(build.parent, 'dialog-body'));
   assert.equal(nodes.filter(node => node.parent === build.parent).at(-1), build);
-  for (const id of ['buildVersion','builtAt','dependencyCount']) assert.equal(source.split(`id="${id}"`).length, 2, id);
+  for (const id of ['buildVersion','builtAt','appLicenseText','qrLicenseText','footerVersion']) assert.equal(source.split(`id="${id}"`).length, 2, id);
 });
 
 test('Help descendant keyboard clicks do not trigger backdrop dismissal', async () => {
