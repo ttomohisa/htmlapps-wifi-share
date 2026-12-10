@@ -55,7 +55,7 @@ Use **EN / JA** in the header to switch languages. Language, Help, and Close too
 2. Enter the password and choose `WPA / WPA2 / WPA3`, `WEP`, or `No password`.
 3. Enable the hidden-network option only when the SSID is hidden.
 4. Choose **Show QR code** and scan it with the other device.
-5. If QR scanning is not practical, use system share, copy the SSID/password separately, or open the large-display view.
+5. Open **More ways to share** to copy, share, or print.
 6. To post the network details, open **Print layout** and choose the A4 sign or business cards. Use 100% scale for 91 × 55 mm cards.
 7. On supported Android browsers, use **Write NFC tag** to write the network to an NDEF-compatible tag (Experimental).
 8. For a network you use repeatedly, choose **Save this Wi-Fi** and optionally give it a display name.

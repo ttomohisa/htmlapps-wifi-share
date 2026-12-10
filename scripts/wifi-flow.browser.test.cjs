@@ -27,6 +27,7 @@ async function inspect(browser, name, language, width) {
     if ((await page.locator('html').getAttribute('lang')) !== language) {
       await page.locator('#languageButton').click();
     }
+    await page.locator('#shareOptions > summary').click();
     await page.locator('#copySsidButton').click();
     assert.equal(await page.locator('#validationMessage').innerText(),
       language === 'ja' ? 'ネットワーク名（SSID）を入力してください。' : 'Enter the network name (SSID).', label + ': empty SSID');
@@ -79,6 +80,7 @@ async function inspect(browser, name, language, width) {
     await page.locator('#profileNameInput').fill('Sample network');
     await page.locator('#confirmSaveProfile').click();
     assert.equal(await page.locator('.saved-card').count(), 1, label + ': one saved Wi-Fi');
+    assert.equal(await page.locator('#savedCount').isVisible(), true, label + ': saved count is shown');
     await page.locator('#passwordToggle').click();
     assert.equal(await page.locator('#passwordInput').getAttribute('type'), 'text', label + ': explicit reveal');
     await page.locator('.saved-load').click();
