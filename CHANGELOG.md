@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
+- Add a version-only copy action with a manual fallback when clipboard access is denied.
+
 ## [1.1.5] - Unreleased
 
 - Shorten the intro and tuck secondary actions under More ways to share. Hide the saved list until it contains an entry.

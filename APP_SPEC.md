@@ -4,7 +4,7 @@
 
 - Keep Show QR code visible as the primary action. Put other sharing actions in a collapsed, keyboard-accessible disclosure. Show the saved count and list only when there are saved entries; keep explicit Save available.
 - Keep one short introductory sentence. Omit the redundant PNG filename hint without changing the label, default, or export behavior.
-- Remove the header version badge; keep version, build timestamp and bundled licenses in Help → App information, with a desktop-only footer.
+- Remove the header version badge; keep version, build timestamp and bundled licenses in Help → About this app, with a desktop-only footer.
 - Offer the original single A4 sign and a 2 × 4 A4 sheet of 91 × 55 mm cards. Default to the single sign with password text off. Protected-network QR codes retain their credentials in both layouts. An edited or cleared network invalidates the prepared print output.
 - On main, build and test before publishing the versioned tag and GitHub Release with readable HTML, self-extract HTML, and ZIP.
 
@@ -17,7 +17,7 @@
 - Add executable regressions for these cases and publish a tagged GitHub Release after the versioned main-branch build succeeds.
 - Show a one-sentence bilingual hero description of creating a Wi-Fi QR code, without a visible heading; retain an off-screen semantic h1. Tighten the space before the form.
 - Show the local-processing badge only above the 520px smartphone breakpoint; do not remove its text or desktop visibility.
-- Move all six sharing-method descriptions from the bottom expandable guide into the scrollable “How to use & notes” dialog, preserving every method in Japanese and English. Keep App information last.
+- Move all six sharing-method descriptions from the bottom expandable guide into the scrollable “How to use & notes” dialog, preserving every method in Japanese and English. Keep About this app last.
 - Remove the redundant automatic-saving sentence from the saved-profiles empty state without changing consent or actual persistence.
 - Make Clear current Wi-Fi visually subdued and require localized confirmation; Cancel, Close, Escape, and backdrop dismissal retain all current data.
 - Show secondary sharing actions as divided rows inside the single workspace border instead of nested bordered tiles; keep every action and accessible tap targets.
@@ -106,8 +106,8 @@ The app is intentionally Wi-Fi-specific. It is not a general-purpose QR generato
 
 ## 7. UX and accessibility
 
-- Hide only the informational page footer at the existing smartphone breakpoint (520px and below). Functional actions remain unchanged.
-- The header has no version badge. App information is the last item inside Help’s scrollable body. On every screen size it shows the version, MIT license, UTC build time, and the bundled QR encoder license. Keyboard activation inside Help is not a backdrop click.
+- Hide only the informational page footer at 820px and below. Functional actions remain unchanged.
+- The header has no version badge. About this app is the last item inside Help’s scrollable body. On every screen size it shows the version, MIT license, UTC build time, and the bundled QR encoder license. Keyboard activation inside Help is not a backdrop click.
 - Keep “Fully local processing” for 完全ローカル処理. The desktop footer lists the version, MIT License, and a GitHub link.
 
 - Mobile-first from 320px upward.
@@ -154,3 +154,11 @@ Current stable Chrome/Edge desktop and Android, Safari on iPhone/macOS, and Fire
 ### Focused browser layout regression
 
 The existing unprivileged PR preview job installs pinned test-only Playwright 1.58.2 outside the repository and runs Chromium against readable, decoded self-extract, and root-download pages in Japanese and English. Cover desktop, the 520px boundary, narrow/short Help, keyboard disclosure and dismissal, final build-field reachability, badge/page overflow, console errors, and unexpected runtime network requests. Preserve four bounded screenshots and failure evidence. These targeted layout checks do not replace the separate main-flow release acceptance tests.
+
+## Offline application information
+
+- Keep the app title, language switch and Help in the header. Use the desktop footer for the version, the app license and the configured GitHub link. At 820 CSS pixels or less hide the informational footer, preserving controls and operational notices.
+- Finish Help with a collapsed **アプリ情報 / About this app** section. Show the same release version, a UTC build timestamp and the original license. Keep the source address readable offline. A repository link opens only at the user's request.
+- Copy only the public app name, version, build time, variant and source revision when available. If clipboard access fails, offer the same text for manual copying. Never read the clipboard or include file paths or user input in this operation.
+- Test both languages with a keyboard, a narrow viewport and a clean offline browser. Verify the last line of the license is reachable, Escape closes Help and keyboard focus returns to the trigger.
+- Keep `src/app-info.json` aligned with `LICENSE`, the repository configuration and the actual distributed components. The builder reads these files locally through `scripts/expand-app-info.ps1`. Review the original attribution, license, notice, applicable source and distribution terms before changing a component or its recorded digest. Bundled text hashes use UTF-8 without BOM, trimmed and with LF line endings.

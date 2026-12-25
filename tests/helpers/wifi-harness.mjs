@@ -7,7 +7,7 @@ const artifact = fs.readFileSync(process.env.APP_HTML || new URL('../../src/inde
 const compressed = artifact.match(/<script id="self-extract-payload"[^>]*>([A-Za-z0-9+/=\s]+)<\/script>/);
 export const source = compressed ? gunzipSync(Buffer.from(compressed[1], 'base64')).toString('utf8') : artifact;
 const start = source.indexOf('      const translations = {');
-const end = source.lastIndexOf('    })();');
+const end = source.lastIndexOf('    })();', source.indexOf('</script>', start));
 assert.ok(start > 0 && end > start, 'Application runtime must exist');
 
 // Execute the actual application and event handlers. Only browser boundaries are

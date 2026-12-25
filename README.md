@@ -49,7 +49,7 @@ The generated app does not need a local web server for the core QR, copy fallbac
 
 ## Usage
 
-Use **EN / JA** in the header to switch languages. Language, Help, and Close tooltips and accessible labels follow the selected language. The **How to use & notes** dialog explains all six sharing methods. Open **App information** at the end of the dialog for the version, build time, and licenses.
+Use **EN / JA** in the header to switch languages. Language, Help, and Close tooltips and accessible labels follow the selected language. The **How to use & notes** dialog explains all six sharing methods. Open **About this app** at the end of the dialog for the version, build time, and licenses.
 
 1. Enter the network name (SSID).
 2. Enter the password and choose `WPA / WPA2 / WPA3`, `WEP`, or `No password`.
@@ -165,3 +165,7 @@ Bug reports and feature proposals are welcome through GitHub Issues. See [CONTRI
 Copyright © 2026 ttomohisa
 
 Licensed under the [MIT License](LICENSE).
+
+## Version and licensing
+
+In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard. Review the separate credits and licenses for bundled software or assets.

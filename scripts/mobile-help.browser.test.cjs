@@ -94,7 +94,7 @@ async function main() {
               await summary.focus();
               await page.keyboard.press('Enter');
               assert.equal(await page.locator(buildSelector).getAttribute('open'), '', label);
-              assert.equal(await summary.innerText(), language === 'en' ? 'App information' : 'アプリ情報', label);
+              assert.equal(await summary.innerText(), language === 'en' ? 'About this app' : 'アプリ情報', label);
               assert.equal(await page.locator('#buildVersion').innerText(), version, label);
               assert.match(await page.locator('#builtAt').innerText(), /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC$/, label);
             }
