@@ -177,3 +177,7 @@ The QR preview now has a name for assistive technology.
 ## v1.1.7
 
 When a profile cannot be saved, the error stays visible inside the save dialog. The display name is preserved so you can retry.
+
+## v1.1.8
+
+Saving keeps networks added in other tabs. If a selected entry changes before loading, updating or deleting it, the action stops and the list refreshes.
