@@ -811,6 +811,12 @@
     [data-bk-panel="help"] .dialog-body,[data-bk-panel="help"] .help-body{flex:1 1 auto;min-height:0;overscroll-behavior:contain}
     [data-bk-panel="help"] [data-bk-about] pre{tab-size:2}
     @media(max-width:820px){.local-badge,.local-processing-badge,.app-overview .privacy-chip,#localBadge,[data-i18n=localBadge]{display:none!important}}
+    #profileSaveError { margin: 0; line-height: 1.5; font-size: 14px; }
+    #profileSaveError:not(:empty) {
+      padding: 10px 12px; background: #fff8ea; color: #663f08;
+      border: 1px solid #b57f2e; border-radius: 10px;
+    }
+    #profileSaveError:empty { display: none; }
   </style>
 </head>
 <body>
@@ -1011,6 +1017,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6z"/><path d="M12 8v5M12 16h.01"/></svg>
         <span data-i18n="saveProfileNote">SSIDとパスワードをこの端末のブラウザ内に保存します。OSのパスワード管理機能とは異なります。</span>
       </div>
+      <p id="profileSaveError" role="alert" aria-atomic="true"></p>
       <div class="save-dialog-actions">
         <button class="button" id="cancelSaveProfile" type="button" data-i18n="cancel">キャンセル</button>
         <button class="button primary" id="confirmSaveProfile" type="button" data-i18n="save">保存する</button>
@@ -2889,6 +2896,7 @@ global.QRCode=localRequire('./index');global.QRErrorCorrectLevel=localRequire('.
         if(error){invalidField?.focus();return;}
         const existing=savedProfiles.find(item=>item.ssid===details.ssid); saveEditingId=existing?.id || null;
         $('#profileNameInput').value=existing?.name || details.ssid; $('#confirmSaveProfile').textContent=t(existing?'update':'save');
+        $('#profileSaveError').textContent = '';
         $('#saveProfileDialog').showModal(); setTimeout(()=>$('#profileNameInput').select(),0);
       }
       function confirmSaveProfile() {
@@ -2896,7 +2904,13 @@ global.QRCode=localRequire('./index');global.QRErrorCorrectLevel=localRequire('.
         const name=$('#profileNameInput').value.trim() || details.ssid; const now=new Date().toISOString(); const existingIndex=savedProfiles.findIndex(item=>item.id===saveEditingId || item.ssid===details.ssid);
         const profile={id: existingIndex>=0?savedProfiles[existingIndex].id:(crypto.randomUUID?.() || `wifi-${Date.now()}-${Math.random().toString(16).slice(2)}`), name, ssid:details.ssid, password:details.security==='nopass'?'':details.password, security:details.security, hidden:details.hidden, updatedAt:now};
         const previous=savedProfiles.slice(); if(existingIndex>=0) savedProfiles.splice(existingIndex,1,profile); else savedProfiles.unshift(profile);
-        if(!persistProfiles()){savedProfiles=previous;AppToast.show(t('saveFailed'),'warning');return;}
+        if (!persistProfiles()) {
+          savedProfiles = previous;
+          const message = $('#profileSaveError');
+          message.textContent = t('saveFailed');
+          message.scrollIntoView({block: 'nearest'});
+          return;
+        }
         closeDialog($('#saveProfileDialog')); renderSavedProfiles(); AppToast.show(t(existingIndex>=0?'savedUpdated':'savedCreated'),'success'); saveEditingId=null;
       }
       function confirmAction({title,message,okText}) {
