@@ -1,6 +1,10 @@
 # Changelog
 
-## [1.1.7] - Unreleased
+## [1.1.8] - Unreleased
+
+- Saving keeps networks added in other tabs. If a selected entry changes before loading, updating or deleting it, the action stops and the list refreshes.
+
+## [1.1.7] - 2026-12-27
 
 - When a profile cannot be saved, the error stays visible inside the save dialog. The display name is preserved so you can retry.
 
