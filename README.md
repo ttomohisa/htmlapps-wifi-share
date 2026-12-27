@@ -173,3 +173,7 @@ In Help, open **About this app** for the version, UTC build time, full app licen
 ## v1.1.6
 
 The QR preview now has a name for assistive technology.
+
+## v1.1.7
+
+When a profile cannot be saved, the error stays visible inside the save dialog. The display name is preserved so you can retry.

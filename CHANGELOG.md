@@ -1,6 +1,10 @@
 # Changelog
 
-## [1.1.6] - Unreleased
+## [1.1.7] - Unreleased
+
+- When a profile cannot be saved, the error stays visible inside the save dialog. The display name is preserved so you can retry.
+
+## [1.1.6] - 2026-12-27
 
 - The QR preview now has a name for assistive technology.
 

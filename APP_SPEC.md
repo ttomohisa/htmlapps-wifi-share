@@ -166,3 +166,7 @@ The existing unprivileged PR preview job installs pinned test-only Playwright 1.
 ## v1.1.6 — Interaction requirements
 
 The QR preview now has a name for assistive technology.
+
+## v1.1.7 — Interaction requirements
+
+When a profile cannot be saved, the error stays visible inside the save dialog. The display name is preserved so you can retry.
