@@ -1,6 +1,10 @@
 # Changelog
 
-## [1.1.5] - Unreleased
+## [1.1.6] - Unreleased
+
+- The QR preview now has a name for assistive technology.
+
+## [1.1.5] - 2026-12-10
 
 - Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
 - Add a version-only copy action with a manual fallback when clipboard access is denied.

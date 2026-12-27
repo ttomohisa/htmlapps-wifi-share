@@ -15,7 +15,7 @@ async function main() {
   try {
     for (const file of ['dist/index.html', 'dist/index.self-extract.html', 'wifi-share.html']) {
       for (const language of ['ja', 'en']) {
-        for (const [width, height] of [[1360, 900], [521, 568], [520, 568], [360, 640], [320, 568], [393, 252]]) {
+        for (const [width, height] of [[1360, 900], [821, 568], [820, 568], [521, 568], [520, 568], [360, 640], [320, 568], [393, 252]]) {
           const context = await browser.newContext({ viewport: { width, height }, locale: language, reducedMotion: 'reduce' });
           const page = await context.newPage();
           const errors = [], requests = [];
@@ -28,8 +28,8 @@ async function main() {
             await page.locator('#helpButton').waitFor();
             if (await page.locator('html').getAttribute('lang') !== language) await page.locator('#languageButton').click();
             assert.equal(await page.locator('[data-i18n="localBadge"]').textContent(), language === 'en' ? 'Fully local processing' : '完全ローカル処理', label);
-            assert.equal(await page.locator('.local-badge').isVisible(), width > 520, label + ': smartphone badge visibility');
-            if (width > 520) {
+            assert.equal(await page.locator('.local-badge').isVisible(), width > 820, label + ': smartphone badge visibility');
+            if (width > 820) {
               assert.ok(await page.locator('.local-badge').evaluate(el => {
                 const box = el.getBoundingClientRect();
                 const range = document.createRange();
@@ -69,7 +69,7 @@ async function main() {
               await page.screenshot({ path: path.join(results, `intro-${language}-${width}.png`) });
             }
             assert.equal(await page.locator('main').locator(buildSelector).count(), 0, label);
-            assert.equal(await page.locator('footer').isVisible(), width > 520, label);
+            assert.equal(await page.locator('footer').isVisible(), width > 820, label);
             assert.equal(await page.locator('#versionBadge, .version-badge').count(), 0, label);
             assert.equal(await page.locator('#footerVersion').textContent(), 'v' + version, label);
             assert.equal(await page.locator('.footer-link').getAttribute('href'), 'https://github.com/ttomohisa/htmlapps-wifi-share', label);
@@ -99,12 +99,16 @@ async function main() {
               assert.match(await page.locator('#builtAt').innerText(), /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC$/, label);
             }
             await body.evaluate(el => { el.scrollTop = el.scrollHeight; });
-            const finalItem = page.locator('#qrLicenseDetails > summary');
+            const finalItem = page.locator('#helpDialog button[data-bk-copy]');
             const finalBox = await finalItem.boundingBox(), bodyBox = await body.boundingBox();
             assert.ok(finalBox && bodyBox && finalBox.y >= bodyBox.y - 1 && finalBox.y + finalBox.height <= bodyBox.y + bodyBox.height + 1, label + ': final Help item reachable');
-            await finalItem.click();
+            const qrNotice = page.locator('#qrLicenseDetails > summary');
+            await qrNotice.scrollIntoViewIfNeeded();
+            const noticeBox = await qrNotice.boundingBox();
+            assert.ok(noticeBox && noticeBox.y >= bodyBox.y - 1 && noticeBox.y + noticeBox.height <= bodyBox.y + bodyBox.height + 1, label + ': QR license summary reachable');
+            await qrNotice.click();
             assert.match(await page.locator('#qrLicenseText').innerText(), /Copyright \(c\) 2009 Kazuhiko Arase/, label);
-            await finalItem.click();
+            await qrNotice.click();
             assert.ok(await body.evaluate(el => el.scrollWidth <= el.clientWidth + 1), label + ': Help width');
             const headerBox = await page.locator('#helpDialog .dialog-header').boundingBox();
             assert.ok(headerBox && headerBox.y >= 0 && headerBox.y + headerBox.height <= height, label + ': header visible');
