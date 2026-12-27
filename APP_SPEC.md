@@ -16,7 +16,7 @@
 - Keep all explicitly saved Wi-Fi profiles visible on reload instead of silently truncating the list after 50 entries.
 - Add executable regressions for these cases and publish a tagged GitHub Release after the versioned main-branch build succeeds.
 - Show a one-sentence bilingual hero description of creating a Wi-Fi QR code, without a visible heading; retain an off-screen semantic h1. Tighten the space before the form.
-- Show the local-processing badge only above the 520px smartphone breakpoint; do not remove its text or desktop visibility.
+- Show the local-processing badge only above the 820px smartphone breakpoint; do not remove its text or desktop visibility.
 - Move all six sharing-method descriptions from the bottom expandable guide into the scrollable “How to use & notes” dialog, preserving every method in Japanese and English. Keep About this app last.
 - Remove the redundant automatic-saving sentence from the saved-profiles empty state without changing consent or actual persistence.
 - Make Clear current Wi-Fi visually subdued and require localized confirmation; Cancel, Close, Escape, and backdrop dismissal retain all current data.
